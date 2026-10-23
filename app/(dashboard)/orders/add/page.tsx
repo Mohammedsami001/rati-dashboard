@@ -121,7 +121,7 @@ export default function AddOrderPage() {
             <Input value={address.pincode} onChange={e => handlePincodeChange(e.target.value)} maxLength={6} />
             {errors.addressPincode && <p className="text-xs text-danger mt-1">{errors.addressPincode}</p>}
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label>City</Label>
               <Input value={address.city} readOnly />
@@ -151,7 +151,7 @@ export default function AddOrderPage() {
         <CardHeader><CardTitle className="text-base">Items</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           {items.map((item, i) => (
-            <div key={i} className="grid grid-cols-4 gap-3 items-end">
+            <div key={i} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <div>
                 <Label>Name</Label>
                 <Input value={item.name} onChange={e => updateItem(i, "name", e.target.value)} />
@@ -210,7 +210,7 @@ export default function AddOrderPage() {
       <Card>
         <CardHeader><CardTitle className="text-base">Package</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <Label>Weight (kg)</Label>
               <Input type="number" step="0.1" value={pkg.weight} onChange={e => setPkg(p => ({ ...p, weight: parseFloat(e.target.value) || 0.5 }))} />

@@ -179,16 +179,16 @@ export default function HomePage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-9 w-32" />
         </div>
-        <div className="grid grid-cols-6 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-24 rounded-lg" />
           ))}
         </div>
-        <div className="grid grid-cols-[1fr_380px] gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-3">
           <Skeleton className="h-80 rounded-lg" />
           <Skeleton className="h-80 rounded-lg" />
         </div>
@@ -218,7 +218,7 @@ export default function HomePage() {
     <>
       <div className="space-y-4">
         {/* HM-1: Header row */}
-        <div className="flex items-end justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-foreground">Good morning, Arjun</h1>
             <p className="text-sm text-muted-foreground mt-0.5">Thursday, 22 October 2026</p>
@@ -236,7 +236,7 @@ export default function HomePage() {
         </div>
 
         {/* HM-2: KPI strip */}
-        <div className="grid grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {kpis.map((kpi, i) => (
             <Card key={i} className="p-5 border-border/60 hover:border-primary/40 hover:shadow-md transition-all">
               <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{kpi.title}</div>
@@ -251,11 +251,11 @@ export default function HomePage() {
         </div>
 
         {/* HM-3: Two columns */}
-        <div className="grid grid-cols-[1fr_380px] gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-3">
           {/* Today's orders table */}
           <Card className="border-border/60">
             <CardHeader className="pb-3 pt-4 px-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <CardTitle className="text-base font-semibold">Today's orders</CardTitle>
                 <Tabs value={orderTab} onValueChange={(v) => setOrderTab(v ?? "all")}>
                   <TabsList className="h-8">
@@ -269,7 +269,7 @@ export default function HomePage() {
               </div>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <Table>
+              <div className="overflow-x-auto"><Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
                     <TableHead className="text-xs font-medium text-muted-foreground h-8">Order ID</TableHead>
@@ -316,7 +316,7 @@ export default function HomePage() {
                     </TableRow>
                   ))}
                 </TableBody>
-              </Table>
+              </Table></div>
               <div className="mt-3 pt-3 border-t border-border/60 text-center">
                 <Button variant="link" className="text-sm text-primary h-auto p-0">View all orders →</Button>
               </div>
@@ -347,7 +347,7 @@ export default function HomePage() {
         </div>
 
         {/* HM-4: Charts row */}
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           <Card className="border-border/60">
             <CardHeader className="pb-2 pt-4 px-4">
               <CardTitle className="text-sm font-semibold">Orders (last 7 days)</CardTitle>
@@ -430,7 +430,7 @@ export default function HomePage() {
         {/* HM-5: Live activity feed */}
         <Card className="border-border/60">
           <CardHeader className="pb-2 pt-4 px-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <CardTitle className="text-sm font-semibold">Live activity</CardTitle>
               <div className="flex items-center gap-1.5">
                 <div className="size-2 rounded-full bg-success animate-pulse" />

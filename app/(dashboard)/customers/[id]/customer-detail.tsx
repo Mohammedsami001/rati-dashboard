@@ -51,7 +51,7 @@ export default function CustomerDetailClient({ id }: { id: string }) {
         </Badge>
       </div>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <Card>
           <CardHeader><CardTitle className="text-base">Contact Details</CardTitle></CardHeader>
           <CardContent className="space-y-2">

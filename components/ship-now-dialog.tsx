@@ -117,7 +117,7 @@ export function ShipNowDialog({ open, onOpenChange, orderId, orderAmount, paymen
 
         {step === 2 && (
           <div className="space-y-4">
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <Label>Weight (kg)</Label>
                 <Input type="number" step="0.1" value={weight} onChange={e => setWeight(parseFloat(e.target.value) || 0.5)} />
@@ -149,7 +149,7 @@ export function ShipNowDialog({ open, onOpenChange, orderId, orderAmount, paymen
           <div className="space-y-4">
             {/* Summary strip */}
             <div className="rounded-lg bg-muted/50 p-3 text-sm">
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 <div><span className="text-muted-foreground">Route:</span> {PICKUP_ADDRESSES.find(a => a.id === pickupId)?.pincode} ({PICKUP_ADDRESSES.find(a => a.id === pickupId)?.state}) → Delivery</div>
                 <div><span className="text-muted-foreground">Weight:</span> {chargeableWeight.toFixed(2)} kg</div>
                 <div><span className="text-muted-foreground">Value:</span> ₹{orderAmount.toLocaleString("en-IN")}</div>

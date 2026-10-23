@@ -70,7 +70,7 @@ export default function WalletPage() {
       <Card>
         <CardHeader><CardTitle className="text-base">Ledger</CardTitle></CardHeader>
         <CardContent>
-          <Table>
+          <div className="overflow-x-auto"><Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
@@ -97,7 +97,7 @@ export default function WalletPage() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+          </Table></div>
         </CardContent>
       </Card>
 

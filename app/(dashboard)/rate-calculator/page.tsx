@@ -39,7 +39,7 @@ export default function RateCalculatorPage() {
       <Card>
         <CardHeader><CardTitle className="text-base">Parcel Details</CardTitle></CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label>Pickup Pincode</Label>
               <Input value={pickup} onChange={e => setPickup(e.target.value)} maxLength={6} placeholder="e.g. 411001" />
@@ -49,7 +49,7 @@ export default function RateCalculatorPage() {
               <Input value={delivery} onChange={e => setDelivery(e.target.value)} maxLength={6} placeholder="e.g. 400001" />
             </div>
           </div>
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <Label>Weight (kg)</Label>
               <Input type="number" step="0.1" value={weight} onChange={e => setWeight(e.target.value)} />
@@ -100,7 +100,7 @@ export default function RateCalculatorPage() {
         <Card>
           <CardHeader><CardTitle className="text-base">Results</CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-lg border border-border p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-medium">Blue Dart Surface</span>

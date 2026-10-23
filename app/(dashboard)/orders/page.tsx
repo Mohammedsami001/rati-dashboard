@@ -163,7 +163,7 @@ function OrdersPageContent() {
         </TabsList>
       </Tabs>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div className="relative flex-1">
           <SearchIcon className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input placeholder="Search order ID, AWB, customer name or phone" className="pl-8" value={search} onChange={e => setSearch(e.target.value)} />
@@ -196,7 +196,7 @@ function OrdersPageContent() {
               <Label className="text-xs">City</Label>
               <Input value={cityFilter} onChange={e => setCityFilter(e.target.value)} placeholder="City" />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="space-y-1">
                 <Label className="text-xs">Min amount</Label>
                 <Input type="number" value={minAmount} onChange={e => setMinAmount(e.target.value)} />
@@ -226,7 +226,7 @@ function OrdersPageContent() {
       )}
 
       <Card>
-        <Table>
+        <div className="overflow-x-auto"><Table>
           <TableHeader>
             <TableRow>
               <TableHead className="w-10">
@@ -290,7 +290,7 @@ function OrdersPageContent() {
               </TableRow>
             ))}
           </TableBody>
-        </Table>
+        </Table></div>
       </Card>
       {filteredOrders.length > pageSize && (
         <div className="flex items-center justify-between">

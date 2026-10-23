@@ -37,7 +37,7 @@ export function LabelPreviewDialog({
           <DialogTitle>Shipping Label</DialogTitle>
         </DialogHeader>
         <div className="border border-border rounded-lg p-4 bg-white text-black text-xs" style={{ width: "4in", minHeight: "6in" }}>
-          <div className="grid grid-cols-2 gap-2 mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
             <div className="border border-black p-2">
               <div className="font-bold">Blue Dart Surface</div>
               <div className="text-[10px]">Aarav Naturals</div>
@@ -54,7 +54,7 @@ export function LabelPreviewDialog({
             <div>{city}, {state} - {pincode}</div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
             <div className="border border-black p-2">
               <div className="font-bold">{paymentMode === "cod" ? `COD: ₹${codAmount}` : "Prepaid"}</div>
             </div>
@@ -66,7 +66,7 @@ export function LabelPreviewDialog({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mb-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
             <div className="border border-black p-2">
               <div className="text-[10px]">Dead weight: {weight} kg</div>
               <div className="text-[10px]">Dims: {dimensions.length}x{dimensions.breadth}x{dimensions.height} cm</div>

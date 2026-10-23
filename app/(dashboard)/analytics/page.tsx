@@ -73,7 +73,7 @@ export default function AnalyticsPage() {
         </Select>
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4">
           <div className="text-sm text-muted-foreground">Delivery Success Rate</div>
           <div className="text-2xl font-bold tabular-nums mt-1">{deliverySuccessRate}%</div>
@@ -92,7 +92,7 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Card>
           <CardHeader><CardTitle className="text-base">Revenue Trend</CardTitle></CardHeader>
           <CardContent>
@@ -126,7 +126,7 @@ export default function AnalyticsPage() {
       <Card>
         <CardHeader><CardTitle className="text-base">Courier Performance</CardTitle></CardHeader>
         <CardContent>
-          <Table>
+          <div className="overflow-x-auto"><Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Service</TableHead>
@@ -143,7 +143,7 @@ export default function AnalyticsPage() {
                 </TableRow>
               ))}
             </TableBody>
-          </Table>
+          </Table></div>
         </CardContent>
       </Card>
     </div>

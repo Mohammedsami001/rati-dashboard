@@ -55,7 +55,7 @@ export default function NdrPage() {
         </TabsList>
         <TabsContent value="ndr">
           <Card>
-            <Table>
+            <div className="overflow-x-auto"><Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Order</TableHead>
@@ -96,12 +96,12 @@ export default function NdrPage() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </Card>
         </TabsContent>
         <TabsContent value="returns">
           <Card>
-            <Table>
+            <div className="overflow-x-auto"><Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Order</TableHead>
@@ -131,7 +131,7 @@ export default function NdrPage() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </Card>
         </TabsContent>
       </Tabs>

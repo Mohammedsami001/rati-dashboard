@@ -54,7 +54,7 @@ export default function ShipmentsPage() {
     <div className="space-y-3">
       <h1 className="text-2xl font-semibold">Shipments</h1>
       <Card>
-        <Table>
+        <div className="overflow-x-auto"><Table>
           <TableHeader>
             <TableRow>
               <TableHead className="w-8"></TableHead>
@@ -108,7 +108,7 @@ export default function ShipmentsPage() {
               </React.Fragment>
             ))}
           </TableBody>
-        </Table>
+        </Table></div>
       </Card>
     </div>
       {labelData && (

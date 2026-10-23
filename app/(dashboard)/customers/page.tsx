@@ -42,7 +42,7 @@ export default function CustomersPage() {
         <Input placeholder="Search customers..." className="pl-8" value={search} onChange={e => setSearch(e.target.value)} />
       </div>
       <Card>
-        <Table>
+        <div className="overflow-x-auto"><Table>
           <TableHeader>
             <TableRow>
               <TableHead>Name</TableHead>
@@ -73,7 +73,7 @@ export default function CustomersPage() {
               </TableRow>
             ))}
           </TableBody>
-        </Table>
+        </Table></div>
       </Card>
     </div>
   )
