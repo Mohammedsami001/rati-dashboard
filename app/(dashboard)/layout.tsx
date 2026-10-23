@@ -48,10 +48,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <BellIcon className="size-4" />
               <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-danger text-[10px] text-white">3</span>
             </Button>
-            <Button size="sm">
-              <PlusIcon className="size-4" />
-              Add Order
-            </Button>
           </div>
         </header>
         <div className="flex-1 overflow-auto p-4">
