@@ -96,7 +96,7 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader><CardTitle className="text-base">Revenue Trend</CardTitle></CardHeader>
           <CardContent>
-            <ChartContainer config={{ revenue: { label: "Revenue", color: "var(--chart-1)" } }} className="h-[250px]">
+            <ChartContainer config={{ revenue: { label: "Revenue", color: "var(--chart-1)" } }} className="h-[260px] w-full aspect-auto">
               <LineChart data={revenueTrend}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="day" tick={{ fontSize: 10 }} />
@@ -110,7 +110,7 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader><CardTitle className="text-base">Orders by State</CardTitle></CardHeader>
           <CardContent>
-            <ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-1)" } }} className="h-[250px]">
+            <ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-1)" } }} className="h-[260px] w-full aspect-auto">
               <BarChart data={ordersByState} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis type="number" tick={{ fontSize: 10 }} />

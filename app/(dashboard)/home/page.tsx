@@ -379,7 +379,7 @@ export default function HomePage() {
               <CardTitle className="text-sm font-semibold">Orders (last 7 days)</CardTitle>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-1)" } }} className="h-[180px]">
+              <ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-1)" } }} className="h-[220px] w-full aspect-auto">
                 <LineChart data={ordersOver7Days}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                   <XAxis dataKey="day" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
@@ -396,7 +396,7 @@ export default function HomePage() {
               <CardTitle className="text-sm font-semibold">Orders by status</CardTitle>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <ChartContainer config={{}} className="h-[180px]">
+              <ChartContainer config={{}} className="h-[220px] w-full aspect-auto">
                 <PieChart>
                   <Pie data={ordersByStatus} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={60} innerRadius={30}>
                     {ordersByStatus.map((entry, index) => (
@@ -422,7 +422,7 @@ export default function HomePage() {
               <CardTitle className="text-sm font-semibold">Prepaid vs COD</CardTitle>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <ChartContainer config={{ prepaid: { label: "Prepaid", color: "var(--chart-1)" }, cod: { label: "COD", color: "var(--chart-2)" } }} className="h-[180px]">
+              <ChartContainer config={{ prepaid: { label: "Prepaid", color: "var(--chart-1)" }, cod: { label: "COD", color: "var(--chart-2)" } }} className="h-[220px] w-full aspect-auto">
                 <BarChart data={prepaidVsCod}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                   <XAxis dataKey="day" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
@@ -440,7 +440,7 @@ export default function HomePage() {
               <CardTitle className="text-sm font-semibold">Top 5 cities</CardTitle>
             </CardHeader>
             <CardContent className="px-4 pb-4">
-              <ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-1)" } }} className="h-[180px]">
+              <ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-1)" } }} className="h-[220px] w-full aspect-auto">
                 <BarChart data={topCities} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
                   <XAxis type="number" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />

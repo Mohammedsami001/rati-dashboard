@@ -84,6 +84,8 @@ const navGroups = [
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname()
+  const [search, setSearch] = useState("")
+  React.useEffect(() => { setSearch(window.location.search) }, [pathname])
   const { balance } = useWallet()
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({})
   const { isMobile } = useSidebar()
@@ -111,7 +113,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             <SidebarMenu>
               {group.items.map((item) => {
-                const isActive = pathname === item.url || (item.items && item.items.some(sub => pathname === sub.url))
+                const itemBase = item.url.split("?")[0]
+                const groupActive = pathname === itemBase || (item.items && item.items.some(sub => pathname === sub.url.split("?")[0]))
+                const isActive = groupActive
                 return item.items ? (
                   <Collapsible key={item.title} open={openSections[item.title] ?? isActive} onOpenChange={(open) => setOpenSections(prev => ({ ...prev, [item.title]: open }))} className="group/collapsible" render={<SidebarMenuItem />}>
                     <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} isActive={isActive} />}>
@@ -123,7 +127,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       <SidebarMenuSub>
                         {item.items.map((subItem) => (
                           <SidebarMenuSubItem key={subItem.title}>
-                            <SidebarMenuSubButton render={<Link href={subItem.url} />} isActive={pathname === subItem.url}>
+                            <SidebarMenuSubButton render={<Link href={subItem.url} />} isActive={pathname.split("?")[0] === "/orders" ? ((new URLSearchParams(search).get("tab") || "all") === (subItem.url.includes("tab=") ? new URL(subItem.url, "http://x").searchParams.get("tab") : "all")) : pathname === subItem.url}>
                               <span>{subItem.title}</span>
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
