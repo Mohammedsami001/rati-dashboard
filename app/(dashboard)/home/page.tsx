@@ -238,9 +238,9 @@ export default function HomePage() {
         {/* HM-2: KPI strip */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {kpis.map((kpi, i) => (
-            <Card key={i} className="p-5 border-border/60 hover:border-primary/40 hover:shadow-md transition-all">
+            <Card key={i} className="p-4 sm:p-5 border-border/60 hover:border-primary/40 hover:shadow-md transition-all min-w-0">
               <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{kpi.title}</div>
-              <div className="mt-2 text-3xl font-bold tabular-nums leading-none tracking-tight">{kpi.value}</div>
+              <div className="mt-2 text-xl sm:text-2xl lg:text-3xl font-bold tabular-nums leading-none tracking-tight break-words">{kpi.value}</div>
               <div className={`mt-2 flex items-center gap-0.5 text-xs font-medium ${kpi.positive ? "text-success" : "text-danger"}`}>
                 {kpi.positive ? <ArrowUpIcon className="size-3" /> : <ArrowDownIcon className="size-3" />}
                 {kpi.change}
