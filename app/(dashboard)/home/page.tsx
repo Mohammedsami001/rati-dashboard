@@ -183,7 +183,7 @@ export default function HomePage() {
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-9 w-32" />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-24 rounded-lg" />
           ))}
@@ -236,7 +236,7 @@ export default function HomePage() {
         </div>
 
         {/* HM-2: KPI strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {kpis.map((kpi, i) => (
             <Card key={i} className="p-5 border-border/60 hover:border-primary/40 hover:shadow-md transition-all">
               <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{kpi.title}</div>
