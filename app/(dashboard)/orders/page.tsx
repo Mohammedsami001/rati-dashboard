@@ -111,6 +111,11 @@ function OrdersPageContent() {
     if (tab && map[tab]) setActiveTab(map[tab])
   }, [searchParams])
 
+  useEffect(() => {
+    const q = searchParams.get("search")
+    if (q) setSearch(q)
+  }, [searchParams])
+
   useEffect(() => { setPage(1) }, [search, activeTab, paymentFilter, sourceFilter, cityFilter, minAmount, maxAmount])
 
   const filteredOrders = orders.filter(o => {

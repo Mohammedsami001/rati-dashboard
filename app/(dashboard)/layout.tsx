@@ -1,3 +1,5 @@
+"use client"
+
 import { AppSidebar } from "@/components/app-sidebar"
 import {
   Breadcrumb,
@@ -17,9 +19,13 @@ import { Button } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { WalletProvider } from "@/contexts/wallet-context"
 import { Input } from "@/components/ui/input"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { PlusIcon, SearchIcon, BellIcon } from "lucide-react"
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter()
+  const [search, setSearch] = useState("")
   return (
     <WalletProvider>
     <SidebarProvider>
@@ -42,7 +48,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="ml-auto flex items-center gap-2">
             <div className="relative hidden md:block">
               <SearchIcon className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input placeholder="Search orders, AWB, customers..." className="w-64 pl-8" />
+              <Input placeholder="Search orders, AWB, customers..." className="w-64 pl-8" value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && search.trim()) router.push(`/orders?search=${encodeURIComponent(search.trim())}`) }} />
             </div>
             <Button variant="ghost" size="icon" className="relative">
               <BellIcon className="size-4" />
