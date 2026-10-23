@@ -161,7 +161,7 @@ function OrdersPageContent() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="flex-wrap">
+        <TabsList className="w-full justify-start overflow-x-auto">
           {TABS.map(tab => (
             <TabsTrigger key={tab} value={tab}>{tab}</TabsTrigger>
           ))}
@@ -230,6 +230,38 @@ function OrdersPageContent() {
         </div>
       )}
 
+      <div className="sm:hidden space-y-3">
+        {pagedOrders.map(order => (
+          <Card key={order.id} className="p-4 cursor-pointer" onClick={() => openDrawer(order)}>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <div className="font-medium text-sm">{order.id}</div>
+                <div className="text-xs text-muted-foreground">{order.createdAt}</div>
+              </div>
+              <StatusChip status={order.status} />
+            </div>
+            <div className="mt-2 text-sm">{order.customer.name}</div>
+            <div className="text-xs text-muted-foreground">{order.customer.phone} · {order.city}</div>
+            <div className="mt-2 flex items-center justify-between text-sm">
+              <span className="tabular-nums font-medium">{formatCurrency(order.amount)}</span>
+              <span className="text-xs text-muted-foreground">{order.weight} kg · {order.paymentMode === "cod" ? "COD" : "Prepaid"}</span>
+            </div>
+            <div className="mt-3 flex gap-2" onClick={e => e.stopPropagation()}>
+              {(order.status === "New" || order.status === "Ready to Ship") && (
+                <Button size="sm" onClick={(e) => { e.stopPropagation(); setShipOrderId(order.id); setShipOrderAmount(order.amount); setShipPaymentMode(order.paymentMode); setShipDialogOpen(true) }}>Ship Now</Button>
+              )}
+              {(order.status === "Pickup Scheduled" || order.status === "In Transit" || order.status === "Out for Delivery") && (
+                <Button size="sm" variant="outline">Track</Button>
+              )}
+            </div>
+          </Card>
+        ))}
+        {pagedOrders.length === 0 && (
+          <div className="text-center py-8 text-muted-foreground text-sm">No orders match these filters</div>
+        )}
+      </div>
+
+      <div className="hidden sm:block">
       <Card>
         <div className="overflow-x-auto"><Table>
           <TableHeader>
@@ -297,6 +329,7 @@ function OrdersPageContent() {
           </TableBody>
         </Table></div>
       </Card>
+      </div>
       {filteredOrders.length > pageSize && (
         <div className="flex items-center justify-between">
           <span className="text-sm text-muted-foreground">Page {currentPage} of {totalPages}</span>
