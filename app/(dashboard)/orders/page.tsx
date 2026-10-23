@@ -22,6 +22,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
 import { SearchIcon, FilterIcon, DownloadIcon } from "lucide-react"
 import { ShipNowDialog } from "@/components/ship-now-dialog"
@@ -351,12 +352,12 @@ function OrdersPageContent() {
         </div>
       )}
 
-      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <SheetContent className="w-full sm:max-w-[400px]">
-          <SheetHeader>
-            <SheetTitle>{selectedOrder?.id}</SheetTitle>
-            <SheetDescription>Order details</SheetDescription>
-          </SheetHeader>
+      <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{selectedOrder?.id}</DialogTitle>
+            <DialogDescription>Order details</DialogDescription>
+          </DialogHeader>
           {selectedOrder && (
             <div className="space-y-4 mt-4">
               <div>
@@ -418,8 +419,8 @@ function OrdersPageContent() {
               </div>
             </div>
           )}
-        </SheetContent>
-      </Sheet>
+        </DialogContent>
+      </Dialog>
     </div>
       <ShipNowDialog open={shipDialogOpen} onOpenChange={setShipDialogOpen} orderId={shipOrderId} orderAmount={shipOrderAmount} paymentMode={shipPaymentMode} />
     </>
