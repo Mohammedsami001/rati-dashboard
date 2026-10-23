@@ -41,6 +41,28 @@ export default function CustomersPage() {
         <SearchIcon className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input placeholder="Search customers..." className="pl-8" value={search} onChange={e => setSearch(e.target.value)} />
       </div>
+            <div className="md:hidden space-y-3">
+        {filtered.map(c => (
+          <Card key={c.id} className="p-4">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <Link href={`/customers/${c.id}`} className="font-medium hover:underline">{c.name}</Link>
+                <div className="text-xs text-muted-foreground">{c.phone}</div>
+              </div>
+              <Badge variant="outline" className={`text-xs ${c.tag === "Repeat" ? "text-primary border-primary" : "text-muted-foreground"}`}>{c.tag}</Badge>
+            </div>
+            <div className="mt-2 text-sm text-muted-foreground">{c.city}</div>
+            <div className="mt-2 flex items-center justify-between text-sm">
+              <span>{c.totalOrders} orders</span>
+              <span className="tabular-nums font-medium">₹{c.totalSpent.toLocaleString("en-IN")}</span>
+            </div>
+            <div className="text-xs text-muted-foreground mt-1">Last order: {c.lastOrderDate}</div>
+          </Card>
+        ))}
+        {filtered.length === 0 && <div className="text-center py-8 text-muted-foreground text-sm">No customers found</div>}
+      </div>
+
+      <div className="hidden md:block">
       <Card>
         <div className="overflow-x-auto"><Table>
           <TableHeader>
@@ -75,6 +97,7 @@ export default function CustomersPage() {
           </TableBody>
         </Table></div>
       </Card>
+      </div>
     </div>
   )
 }

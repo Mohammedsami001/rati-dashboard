@@ -54,6 +54,28 @@ export default function NdrPage() {
           <TabsTrigger value="returns">Returns / RTO ({returnCases.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="ndr">
+          <div className="md:hidden space-y-3">
+            {ndrCases.map(c => (
+              <Card key={c.id} className="p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-medium text-sm">{c.orderId}</div>
+                    <div className="text-xs text-muted-foreground">{c.awb}</div>
+                  </div>
+                  <Badge variant="outline" className={`text-xs ${c.status === "pending" ? "text-danger border-danger" : c.status === "resolved" ? "text-success border-success" : "text-muted-foreground"}`}>{c.status}</Badge>
+                </div>
+                <div className="mt-2 text-sm">{c.reason}</div>
+                <div className="text-xs text-muted-foreground mt-1">Attempts: {c.attempts} · {c.customerPhone}</div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" onClick={() => handleNdrAction(c.id, "reattempt")}>Re-attempt</Button>
+                  <Button size="sm" variant="outline" onClick={() => handleNdrAction(c.id, "address")}>Update address</Button>
+                  <Button size="sm" variant="outline" onClick={() => handleNdrAction(c.id, "call")}>Call customer</Button>
+                  <Button size="sm" variant="destructive" onClick={() => handleNdrAction(c.id, "rto")}>Return to origin</Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+          <div className="hidden md:block">
           <Card>
             <div className="overflow-x-auto"><Table>
               <TableHeader>
@@ -98,8 +120,29 @@ export default function NdrPage() {
               </TableBody>
             </Table></div>
           </Card>
+          </div>
         </TabsContent>
         <TabsContent value="returns">
+          <div className="md:hidden space-y-3">
+            {returnCases.map(c => (
+              <Card key={c.id} className="p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-medium text-sm">{c.orderId}</div>
+                    <div className="text-xs text-muted-foreground">{c.awb}</div>
+                  </div>
+                  <Badge variant="outline" className="text-xs">{c.status}</Badge>
+                </div>
+                <div className="mt-2 text-sm text-muted-foreground">Expected return: {c.expectedReturnDate}</div>
+                <div className="mt-1 font-medium tabular-nums">RTO Charge: ₹{c.rtoCharge}</div>
+                <div className="mt-3 flex gap-2">
+                  <Button size="sm" variant="outline">View shipment</Button>
+                  <Button size="sm" variant="outline">Download details</Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+          <div className="hidden md:block">
           <Card>
             <div className="overflow-x-auto"><Table>
               <TableHeader>
@@ -133,6 +176,7 @@ export default function NdrPage() {
               </TableBody>
             </Table></div>
           </Card>
+          </div>
         </TabsContent>
       </Tabs>
     </div>

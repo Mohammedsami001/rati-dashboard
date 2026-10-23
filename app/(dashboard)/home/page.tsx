@@ -252,6 +252,30 @@ export default function HomePage() {
 
         {/* HM-3: Two columns */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-3">
+          {/* Today's orders (mobile) */}
+          <div className="md:hidden space-y-3">
+            {filteredTodayOrders.map((order) => (
+              <Card key={order.id} className="border-border/60 p-4 cursor-pointer" onClick={() => { if (order.action === "Ship Now") { setShipOrderId(order.id); setShipOrderAmount(order.amount); setShipPaymentMode(order.paymentMode); setShipDialogOpen(true) } }}>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-medium text-sm">{order.id}</div>
+                    <div className="text-xs text-muted-foreground">{order.customer.name} · {order.city}</div>
+                  </div>
+                  <StatusChip status={order.status} />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-sm">
+                  <span className="tabular-nums">{formatCurrency(order.amount)}</span>
+                  <span className="text-xs text-muted-foreground">{order.paymentMode === "cod" ? "COD" : "Prepaid"}</span>
+                </div>
+                <div className="mt-2">
+                  <Button size="sm" variant={order.action === "Ship Now" ? "default" : "ghost"} className="h-7 text-xs" onClick={(e) => { e.stopPropagation(); if (order.action === "Ship Now") { setShipOrderId(order.id); setShipOrderAmount(order.amount); setShipPaymentMode(order.paymentMode); setShipDialogOpen(true) } }}>{order.action}</Button>
+                </div>
+              </Card>
+            ))}
+            {filteredTodayOrders.length === 0 && <div className="text-center py-8 text-muted-foreground text-sm">No orders</div>}
+          </div>
+
+          <div className="hidden md:block">
           {/* Today's orders table */}
           <Card className="border-border/60">
             <CardHeader className="pb-3 pt-4 px-4">
@@ -322,6 +346,8 @@ export default function HomePage() {
               </div>
             </CardContent>
           </Card>
+
+          </div>
 
           {/* Needs your attention panel */}
           <Card className="border-border/60">

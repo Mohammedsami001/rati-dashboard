@@ -67,6 +67,21 @@ export default function WalletPage() {
         </CardContent>
       </Card>
 
+      <div className="md:hidden space-y-3">
+        {ledger.map(entry => (
+          <Card key={entry.id} className="p-4">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <div className="font-medium text-sm">{entry.description}</div>
+                <div className="text-xs text-muted-foreground">{entry.createdAt} · {entry.reference || "-"}</div>
+              </div>
+              <Badge variant="outline" className={`text-xs ${entry.type === "credit" ? "text-success border-success" : entry.type === "debit" ? "text-danger border-danger" : "text-info border-info"}`}>{entry.type}</Badge>
+            </div>
+            <div className={`mt-2 text-sm font-medium tabular-nums ${entry.type === "credit" ? "text-success" : "text-danger"}`}>{entry.type === "credit" ? "+" : "-"}₹{entry.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+          </Card>
+        ))}
+      </div>
+      <div className="hidden md:block">
       <Card>
         <CardHeader><CardTitle className="text-base">Ledger</CardTitle></CardHeader>
         <CardContent>
@@ -100,6 +115,7 @@ export default function WalletPage() {
           </Table></div>
         </CardContent>
       </Card>
+      </div>
 
       <Dialog open={rechargeOpen} onOpenChange={setRechargeOpen}>
         <DialogContent>

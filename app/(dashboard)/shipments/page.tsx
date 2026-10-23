@@ -53,6 +53,45 @@ export default function ShipmentsPage() {
     <>
     <div className="space-y-3">
       <h1 className="text-2xl font-semibold">Shipments</h1>
+            <div className="md:hidden space-y-3">
+        {shipments.map(s => (
+          <Card key={s.id} className="p-4">
+            <div className="flex items-start justify-between gap-2 cursor-pointer" onClick={() => setExpanded(expanded === s.id ? null : s.id)}>
+              <div>
+                <div className="font-medium text-sm">{s.awb}</div>
+                <div className="text-xs text-muted-foreground">Order {s.orderId}</div>
+              </div>
+              <StatusChip status={s.status} />
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+              <div>Courier: {s.courier}</div>
+              <div>Service: {s.service}</div>
+              <div>Pickup: {s.pickupDate}</div>
+              <div>Expected: {s.expectedDelivery}</div>
+            </div>
+            <div className="mt-3 flex justify-end">
+              <Button size="sm" variant="outline" onClick={(e) => { e.stopPropagation(); setLabelData(s); setLabelOpen(true) }}>
+                <DownloadIcon className="size-4" /> Label
+              </Button>
+            </div>
+            {expanded === s.id && s.scans.length > 0 && (
+              <div className="mt-3 border-t pt-3 space-y-2">
+                <h4 className="font-medium text-sm">Tracking Timeline</h4>
+                {s.scans.map((scan, i) => (
+                  <div key={i} className="flex items-center gap-3 text-sm">
+                    <div className="size-2 rounded-full bg-primary" />
+                    <span className="font-medium">{scan.status}</span>
+                    <span className="text-muted-foreground">{scan.location}</span>
+                    <span className="ml-auto text-xs text-muted-foreground">{scan.time}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
+        ))}
+      </div>
+
+      <div className="hidden md:block">
       <Card>
         <div className="overflow-x-auto"><Table>
           <TableHeader>
@@ -110,6 +149,7 @@ export default function ShipmentsPage() {
           </TableBody>
         </Table></div>
       </Card>
+      </div>
     </div>
       {labelData && (
         <LabelPreviewDialog
