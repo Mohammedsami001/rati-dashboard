@@ -347,7 +347,7 @@ function OrdersPageContent() {
       )}
 
       <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <SheetContent className="w-[400px] sm:max-w-[400px]">
+        <SheetContent className="w-full sm:max-w-[400px]">
           <SheetHeader>
             <SheetTitle>{selectedOrder?.id}</SheetTitle>
             <SheetDescription>Order details</SheetDescription>

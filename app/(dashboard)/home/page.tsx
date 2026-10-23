@@ -258,7 +258,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <CardTitle className="text-base font-semibold">Today's orders</CardTitle>
                 <Tabs value={orderTab} onValueChange={(v) => setOrderTab(v ?? "all")}>
-                  <TabsList className="h-8">
+                  <TabsList className="h-8 w-full justify-start overflow-x-auto">
                     <TabsTrigger value="all" className="text-xs px-2.5">All</TabsTrigger>
                     <TabsTrigger value="new" className="text-xs px-2.5">New</TabsTrigger>
                     <TabsTrigger value="ready" className="text-xs px-2.5">Ready to Ship</TabsTrigger>

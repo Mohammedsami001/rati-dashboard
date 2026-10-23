@@ -29,7 +29,7 @@ export default function SettingsPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Settings</h1>
       <Tabs defaultValue="pickup">
-        <TabsList>
+        <TabsList className="w-full justify-start overflow-x-auto">
           <TabsTrigger value="pickup">Pickup addresses</TabsTrigger>
           <TabsTrigger value="team">Team and roles</TabsTrigger>
           <TabsTrigger value="api">API and webhooks</TabsTrigger>
