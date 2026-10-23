@@ -160,13 +160,18 @@ function OrdersPageContent() {
         <span className="text-sm text-muted-foreground">{filteredOrders.length} orders in 30 days</span>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="w-full justify-start overflow-x-auto">
-          {TABS.map(tab => (
-            <TabsTrigger key={tab} value={tab}>{tab}</TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <div className="flex flex-wrap gap-2">
+        {TABS.map(tab => (
+          <Button
+            key={tab}
+            size="sm"
+            variant={activeTab === tab ? "default" : "outline"}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab}
+          </Button>
+        ))}
+      </div>
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div className="relative flex-1">
