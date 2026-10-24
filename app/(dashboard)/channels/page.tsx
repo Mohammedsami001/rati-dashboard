@@ -12,18 +12,12 @@ import { StoreIcon, CheckIcon, PlusIcon } from "lucide-react"
 
 const channels = [
   { id: "shopify", name: "Shopify", state: "connected" as const },
-  { id: "manual", name: "Manual", state: "connected" as const },
-  { id: "woocommerce", name: "WooCommerce", state: "disconnected" as const },
-  { id: "magento", name: "Magento", state: "disconnected" as const },
   { id: "custom", name: "Custom API", state: "disconnected" as const },
 ]
 
 export default function ChannelsPage() {
   const [channelStates, setChannelStates] = useState<Record<string, string>>({
     shopify: "connected",
-    manual: "connected",
-    woocommerce: "disconnected",
-    magento: "disconnected",
     custom: "disconnected",
   })
   const [connectOpen, setConnectOpen] = useState(false)
