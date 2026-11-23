@@ -1,8 +1,8 @@
 "use client"
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { PackageIcon } from "lucide-react"
+import { PrinterIcon, DownloadIcon } from "lucide-react"
 
 interface LabelPreviewDialogProps {
   open: boolean
@@ -23,8 +23,21 @@ interface LabelPreviewDialogProps {
 }
 
 export function LabelPreviewDialog({
-  open, onOpenChange, awb, orderId, customerName, address, city, state, pincode,
-  paymentMode, codAmount, weight, dimensions, productName, invoiceValue
+  open,
+  onOpenChange,
+  awb,
+  orderId,
+  customerName,
+  address,
+  city,
+  state,
+  pincode,
+  paymentMode,
+  codAmount,
+  weight,
+  dimensions,
+  productName,
+  invoiceValue,
 }: LabelPreviewDialogProps) {
   const handlePrint = () => {
     window.print()
@@ -32,63 +45,87 @@ export function LabelPreviewDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
-          <DialogTitle>Shipping Label</DialogTitle>
+      <DialogContent className="max-w-md rounded-2xl p-6">
+        <DialogHeader className="pb-3 border-b border-slate-100">
+          <DialogTitle className="text-lg font-bold text-slate-900">
+            Standard Shipping Label (4x6)
+          </DialogTitle>
+          <DialogDescription className="text-xs text-slate-500">
+            Official Blue Dart courier dispatch manifest label.
+          </DialogDescription>
         </DialogHeader>
-        <div className="border border-border rounded-lg p-4 bg-white text-black text-xs" style={{ width: "4in", minHeight: "6in" }}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-            <div className="border border-black p-2">
-              <div className="font-bold">Blue Dart Surface</div>
-              <div className="text-[10px]">Aarav Naturals</div>
+
+        {/* Realistic Thermal Label Card */}
+        <div className="border-2 border-dashed border-slate-300 rounded-2xl p-4 bg-white text-black text-xs space-y-3 font-sans shadow-sm my-2">
+          {/* Header */}
+          <div className="grid grid-cols-2 gap-2 border-b-2 border-black pb-2">
+            <div>
+              <div className="font-black text-sm uppercase tracking-tight">Blue Dart Surface</div>
+              <div className="text-[10px] text-slate-600">Merchant: Aarav Naturals</div>
             </div>
-            <div className="border border-black p-2 text-center">
-              <div className="font-mono text-lg font-bold">{awb}</div>
-              <div className="text-[10px]">Cluster: MH-PUN-01</div>
+            <div className="text-right">
+              <div className="font-mono text-base font-black">{awb}</div>
+              <div className="text-[10px] font-bold">Cluster: MH-PUN-01</div>
             </div>
           </div>
 
-          <div className="border border-black p-2 mb-3">
-            <div className="font-bold text-sm">{customerName}</div>
-            <div>{address}</div>
-            <div>{city}, {state} - {pincode}</div>
+          {/* Recipient */}
+          <div className="border-b border-black pb-2">
+            <span className="text-[10px] font-bold text-slate-500 uppercase block">Ship To:</span>
+            <div className="font-bold text-sm text-black">{customerName}</div>
+            <div className="text-xs leading-relaxed">{address}</div>
+            <div className="font-bold text-xs">{city}, {state} - {pincode}</div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-            <div className="border border-black p-2">
-              <div className="font-bold">{paymentMode === "cod" ? `COD: ₹${codAmount}` : "Prepaid"}</div>
+          {/* Payment & Routing */}
+          <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 text-[11px]">
+            <div>
+              <span className="text-[10px] font-bold text-slate-500 uppercase block">Payment:</span>
+              <div className="font-black text-sm">
+                {paymentMode === "cod" ? `COD: ₹${codAmount || invoiceValue}` : "PREPAID"}
+              </div>
             </div>
-            <div className="border border-black p-2">
-              <div className="text-[10px]">Order: {orderId}</div>
-              <div className="text-[10px]">Track: {awb}</div>
-              <div className="text-[10px]">Routing: PUN-MUM-01</div>
-              <div className="text-[10px]">Date: 22 Oct 2026</div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-            <div className="border border-black p-2">
-              <div className="text-[10px]">Dead weight: {weight} kg</div>
-              <div className="text-[10px]">Dims: {dimensions.length}x{dimensions.breadth}x{dimensions.height} cm</div>
-              <div className="text-[10px]">Pieces: 1</div>
-            </div>
-            <div className="border border-black p-2">
-              <div className="text-[10px]">Product: {productName}</div>
-              <div className="text-[10px]">Invoice value: ₹{invoiceValue}</div>
-              <div className="text-[10px]">Sold by: Aarav Naturals</div>
+            <div className="text-right">
+              <div>Order: <strong>{orderId}</strong></div>
+              <div>Routing: <strong>PUN-MUM-01</strong></div>
             </div>
           </div>
 
-          {/* Barcode placeholder */}
-          <div className="border border-black p-2 text-center">
-            <div className="font-mono text-xs tracking-widest">||||||||||||||||||||||||</div>
-            <div className="text-[10px] mt-1">{awb}</div>
+          {/* Dims & Item */}
+          <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 text-[10px]">
+            <div>
+              <div>Dead Wt: <strong>{weight} kg</strong></div>
+              <div>Dims: <strong>{dimensions.length}x{dimensions.breadth}x{dimensions.height} cm</strong></div>
+            </div>
+            <div className="text-right">
+              <div>Item: <strong>{productName}</strong></div>
+              <div>Value: <strong>₹{invoiceValue}</strong></div>
+            </div>
+          </div>
+
+          {/* Barcode Graphic */}
+          <div className="text-center pt-1">
+            <div className="font-mono text-xs tracking-widest font-black select-none">
+              ||| | ||||| || |||||| | |||| ||| |||| |
+            </div>
+            <div className="font-mono text-[11px] font-bold mt-0.5">{awb}</div>
           </div>
         </div>
-        <div className="flex justify-end mt-4">
-          <Button onClick={handlePrint}>
-            <PackageIcon className="size-4" />
-            Print
+
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <Button
+            variant="outline"
+            className="h-9 rounded-xl text-xs font-semibold"
+            onClick={() => onOpenChange(false)}
+          >
+            Close
+          </Button>
+          <Button
+            className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold gap-1.5 shadow-xs"
+            onClick={handlePrint}
+          >
+            <PrinterIcon className="size-3.5" />
+            Print Thermal Label
           </Button>
         </div>
       </DialogContent>

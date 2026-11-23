@@ -1,18 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
-import { StoreIcon, CheckIcon, PlusIcon } from "lucide-react"
+import { StoreIcon, CheckIcon, PlusIcon, SparklesIcon, ExternalLinkIcon } from "lucide-react"
+import { StatusBadge } from "@/components/ui/status-badge"
+import { PageHeader } from "@/components/ui/page-header"
 
 const channels = [
-  { id: "shopify", name: "Shopify", state: "connected" as const },
-  { id: "custom", name: "Custom API", state: "disconnected" as const },
+  { id: "shopify", name: "Shopify Store", description: "Direct 2-way sync for orders, products and tracking status." },
+  { id: "custom", name: "Custom REST API", description: "Connect via webhook endpoints and live order push." },
 ]
 
 export default function ChannelsPage() {
@@ -32,86 +33,142 @@ export default function ChannelsPage() {
 
   const handleConnect = async () => {
     if (step < 3) {
-      setStep(s => s + 1)
+      setStep((s) => s + 1)
     } else {
-      setChannelStates(prev => ({ ...prev, [selectedChannel!]: "connected" }))
+      setChannelStates((prev) => ({ ...prev, [selectedChannel!]: "connected" }))
       setConnectOpen(false)
       toast.success("Channel connected successfully")
     }
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Channels</h1>
+    <div className="space-y-6">
+      <PageHeader
+        title="Sales Channels & Storefronts"
+        description="Integrate e-commerce storefronts to automatically ingest orders and sync real-time courier tracking."
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {channels.map(ch => (
-          <Card
-            key={ch.id}
-            className={`p-6 ${channelStates[ch.id] === "connected" ? "flex justify-center" : ""}`}
-            style={{ padding: "1.5rem" }}
-          >
-            <CardContent className="p-0">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-lg bg-muted font-bold text-sm">
-                    {ch.name.charAt(0)}
+        {channels.map((ch) => {
+          const isConnected = channelStates[ch.id] === "connected"
+          return (
+            <Card
+              key={ch.id}
+              className="bg-white border-[#EAEFF5] rounded-2xl p-5 shadow-[0_2px_10px_-3px_rgba(15,23,42,0.03)] flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="size-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+                      {ch.name.charAt(0)}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-slate-900">{ch.name}</h4>
+                      <StatusBadge status={isConnected ? "connected" : "disconnected"} />
+                    </div>
                   </div>
-                  <span className="font-medium">{ch.name}</span>
                 </div>
-                <Badge variant="outline" className={`text-xs ${channelStates[ch.id] === "connected" ? "text-success border-success" : "text-muted-foreground"}`}>
-                  {channelStates[ch.id] === "connected" ? "Connected" : "Not connected"}
-                </Badge>
+                <p className="text-xs text-slate-500 mt-3 leading-relaxed">
+                  {ch.description}
+                </p>
               </div>
-              {channelStates[ch.id] !== "connected" && (
-                <Button size="sm" variant="outline" className="w-full mt-4" onClick={() => openConnect(ch.id)}>
-                  <PlusIcon className="size-4" />
-                  Connect
-                </Button>
-              )}
-            </CardContent>
-          </Card>
-        ))}
+
+              <div className="pt-4 mt-4 border-t border-slate-100">
+                {isConnected ? (
+                  <div className="flex items-center justify-between text-xs text-emerald-700 font-semibold">
+                    <span className="flex items-center gap-1.5">
+                      <CheckIcon className="size-4" /> Live Sync Active
+                    </span>
+                    <Button size="sm" variant="ghost" className="h-7 text-xs text-slate-500">
+                      Configure
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    size="sm"
+                    className="w-full h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+                    onClick={() => openConnect(ch.id)}
+                  >
+                    <PlusIcon className="size-3.5" /> Connect Channel
+                  </Button>
+                )}
+              </div>
+            </Card>
+          )
+        })}
       </div>
 
-      <Card className="p-6" style={{ padding: "1.5rem" }}>
-        <CardContent className="p-0">
-          <p className="text-sm text-muted-foreground">
-            More platforms coming soon: Amazon, Flipkart, Meesho, and additional marketplaces.
-          </p>
-        </CardContent>
+      <Card className="bg-white border-[#EAEFF5] rounded-2xl p-6 shadow-2xs">
+        <div className="flex items-center gap-3">
+          <div className="size-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <SparklesIcon className="size-4" />
+          </div>
+          <div>
+            <h4 className="font-bold text-sm text-slate-900">Upcoming Channel Integrations</h4>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Amazon India, Flipkart Seller, Meesho, and Magento 2 connectors are currently in beta testing.
+            </p>
+          </div>
+        </div>
       </Card>
 
+      {/* Connection Modal Wizard */}
       <Dialog open={connectOpen} onOpenChange={setConnectOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-md rounded-2xl p-6">
           <DialogHeader>
-            <DialogTitle>Connect {channels.find(c => c.id === selectedChannel)?.name}</DialogTitle>
-            <DialogDescription>Step {step} of 3</DialogDescription>
+            <DialogTitle className="text-lg font-bold text-slate-900">
+              Connect {channels.find((c) => c.id === selectedChannel)?.name}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-slate-500">
+              Step {step} of 3: Configure authentication and permissions
+            </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
+
+          <div className="space-y-4 pt-2">
             {step === 1 && (
               <div>
-                <Label>Store URL</Label>
-                <Input placeholder="https://your-store.myshopify.com" />
+                <Label className="text-xs font-semibold text-slate-700">Storefront URL</Label>
+                <Input
+                  className="mt-1.5 h-10 rounded-xl text-xs"
+                  placeholder="https://your-brand.myshopify.com"
+                />
               </div>
             )}
             {step === 2 && (
               <div>
-                <Label>API Key</Label>
-                <Input placeholder="Enter your API key" />
+                <Label className="text-xs font-semibold text-slate-700">API Access Token / Key</Label>
+                <Input
+                  className="mt-1.5 h-10 rounded-xl text-xs font-mono"
+                  placeholder="shpat_••••••••••••••••"
+                />
               </div>
             )}
             {step === 3 && (
-              <div className="text-center py-4">
-                <CheckIcon className="size-12 text-success mx-auto mb-2" />
-                <p className="text-sm">Ready to connect!</p>
+              <div className="text-center py-6 space-y-2">
+                <div className="size-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                  <CheckIcon className="size-6 stroke-[3]" />
+                </div>
+                <h4 className="font-bold text-slate-900 text-sm">Credentials Verified</h4>
+                <p className="text-xs text-slate-500">
+                  Ready to establish live order webhook connection.
+                </p>
               </div>
             )}
           </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConnectOpen(false)}>Cancel</Button>
-            <Button onClick={handleConnect}>
-              {step < 3 ? "Next" : "Connect"}
+
+          <DialogFooter className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+            <Button
+              variant="outline"
+              className="rounded-xl text-xs font-semibold"
+              onClick={() => setConnectOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+              onClick={handleConnect}
+            >
+              {step < 3 ? "Next Step" : "Complete & Activate"}
             </Button>
           </DialogFooter>
         </DialogContent>

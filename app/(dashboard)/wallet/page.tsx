@@ -1,22 +1,23 @@
 "use client"
 
 import { useWallet } from "@/contexts/wallet-context"
-
 import { useEffect, useState } from "react"
 import { api } from "@/lib/api"
 import type { WalletLedgerEntry } from "@/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Skeleton } from "@/components/ui/skeleton"
-import { WalletIcon, CreditCardIcon, SmartphoneIcon } from "lucide-react"
+import { WalletIcon, CreditCardIcon, SmartphoneIcon, PlusIcon, ArrowUpRightIcon, ArrowDownLeftIcon } from "lucide-react"
+import { toast } from "sonner"
+import { StatusBadge } from "@/components/ui/status-badge"
+import { PageHeader } from "@/components/ui/page-header"
 
 export default function WalletPage() {
-  const { balance, setBalance, add } = useWallet()
+  const { balance, add } = useWallet()
   const [loading, setLoading] = useState(true)
   const [ledger, setLedger] = useState<WalletLedgerEntry[]>([])
   const [rechargeOpen, setRechargeOpen] = useState(false)
@@ -25,132 +26,239 @@ export default function WalletPage() {
   const [processing, setProcessing] = useState(false)
 
   useEffect(() => {
-    api.getWalletLedger().then(led => {
+    api.getWalletLedger().then((led) => {
       setLedger(led)
       setLoading(false)
     })
   }, [])
 
   const handleRecharge = async () => {
-    setProcessing(true)
     const amt = parseFloat(amount) || 0
+    if (amt <= 0) {
+      toast.error("Please enter a valid amount")
+      return
+    }
+    setProcessing(true)
     const result = await api.rechargeWallet(amt, method === "upi" ? "UPI" : "Card")
     add(amt)
-    setLedger(prev => [result.entry, ...prev])
+    setLedger((prev) => [result.entry, ...prev])
     setProcessing(false)
     setRechargeOpen(false)
     setAmount("")
+    toast.success(`Successfully recharged ₹${amt.toLocaleString("en-IN")}`)
   }
 
   const presets = [5000, 10000, 25000]
 
   if (loading) {
-    return <div className="space-y-4"><Skeleton className="h-8 w-48" /><Skeleton className="h-96" /></div>
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-9 w-48 rounded-xl" />
+        <Skeleton className="h-40 rounded-2xl" />
+        <Skeleton className="h-96 rounded-2xl" />
+      </div>
+    )
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Wallet</h1>
+    <div className="space-y-6">
+      <PageHeader
+        title="Merchant Wallet & Billing"
+        description="Maintain shipping credits, configure auto-deductions and audit real-time transaction history."
+        actions={
+          <Button
+            size="sm"
+            className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs gap-1.5"
+            onClick={() => setRechargeOpen(true)}
+          >
+            <PlusIcon className="size-3.5" />
+            Recharge Wallet
+          </Button>
+        }
+      />
 
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-sm text-muted-foreground">Current Balance</div>
-              <div className="text-3xl font-bold tabular-nums mt-1">₹{balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+      {/* Hero Balance Card */}
+      <Card className="bg-gradient-to-tr from-slate-900 to-slate-800 text-white border-none rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 size-64 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
+          <div className="space-y-2">
+            <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+              Available Shipping Credit Balance
+            </span>
+            <div className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">
+              ₹{balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
             </div>
-            <Button onClick={() => setRechargeOpen(true)}>
+            <p className="text-xs text-slate-400">
+              Covers approximately ~180 standard Surface shipments. Automatic deductions occur when AWBs are generated.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Button
+              className="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-xs gap-2"
+              onClick={() => setRechargeOpen(true)}
+            >
               <WalletIcon className="size-4" />
-              Recharge
+              Recharge Now
             </Button>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
-      <div className="md:hidden space-y-3">
-        {ledger.map(entry => (
-          <Card key={entry.id} className="p-4">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="font-medium text-sm">{entry.description}</div>
-                <div className="text-xs text-muted-foreground">{entry.createdAt} · {entry.reference || "-"}</div>
+      {/* Ledger Table */}
+      <Card className="bg-white border-[#EAEFF5] rounded-2xl shadow-[0_2px_12px_-4px_rgba(15,23,42,0.03)] overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#EAEFF5] flex items-center justify-between">
+          <CardTitle className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            Transaction Ledger ({ledger.length})
+          </CardTitle>
+          <span className="text-xs text-slate-500">Auto-updated in real-time</span>
+        </div>
+
+        {/* Mobile View */}
+        <div className="md:hidden divide-y divide-[#EAEFF5]">
+          {ledger.map((entry) => (
+            <div key={entry.id} className="p-4 space-y-2">
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="font-semibold text-xs text-slate-900">{entry.description}</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">{entry.createdAt} · Ref: {entry.reference || "-"}</div>
+                </div>
+                <StatusBadge status={entry.type} />
               </div>
-              <Badge variant="outline" className={`text-xs ${entry.type === "credit" ? "text-success border-success" : entry.type === "debit" ? "text-danger border-danger" : "text-info border-info"}`}>{entry.type}</Badge>
+              <div className="text-right">
+                <span
+                  className={`text-sm font-bold tabular-nums ${
+                    entry.type === "credit" ? "text-emerald-600" : "text-rose-600"
+                  }`}
+                >
+                  {entry.type === "credit" ? "+" : "-"}₹{entry.amount.toFixed(2)}
+                </span>
+              </div>
             </div>
-            <div className={`mt-2 text-sm font-medium tabular-nums ${entry.type === "credit" ? "text-success" : "text-danger"}`}>{entry.type === "credit" ? "+" : "-"}₹{entry.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
-          </Card>
-        ))}
-      </div>
-      <div className="hidden md:block">
-      <Card>
-        <CardHeader><CardTitle className="text-base">Ledger</CardTitle></CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto"><Table>
+          ))}
+        </div>
+
+        {/* Desktop View */}
+        <div className="hidden md:block overflow-x-auto">
+          <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Description</TableHead>
-                <TableHead>Reference</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+              <TableRow className="bg-slate-50/60 border-b border-[#EAEFF5] hover:bg-slate-50/60">
+                <TableHead className="text-xs font-semibold text-slate-500 h-10 px-5">Date</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10">Type</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10">Description</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10">Reference AWB</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10 text-right pr-5">Amount</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
-              {ledger.map(entry => (
-                <TableRow key={entry.id}>
-                  <TableCell>{entry.createdAt}</TableCell>
-                  <TableCell>
-                    <Badge variant="outline" className={`text-xs ${entry.type === "credit" ? "text-success border-success" : entry.type === "debit" ? "text-danger border-danger" : "text-info border-info"}`}>
-                      {entry.type}
-                    </Badge>
+            <TableBody className="divide-y divide-[#EAEFF5]">
+              {ledger.map((entry) => (
+                <TableRow key={entry.id} className="hover:bg-slate-50/80 transition-colors">
+                  <TableCell className="text-xs text-slate-600 font-medium px-5 py-3.5">
+                    {entry.createdAt}
                   </TableCell>
-                  <TableCell>{entry.description}</TableCell>
-                  <TableCell className="text-muted-foreground">{entry.reference || "-"}</TableCell>
-                  <TableCell className={`text-right tabular-nums ${entry.type === "credit" ? "text-success" : "text-danger"}`}>
+                  <TableCell className="py-3.5">
+                    <StatusBadge status={entry.type} />
+                  </TableCell>
+                  <TableCell className="text-xs text-slate-800 font-medium py-3.5">
+                    {entry.description}
+                  </TableCell>
+                  <TableCell className="text-xs text-slate-500 font-mono py-3.5">
+                    {entry.reference || "—"}
+                  </TableCell>
+                  <TableCell
+                    className={`text-right py-3.5 pr-5 font-bold tabular-nums text-xs ${
+                      entry.type === "credit" ? "text-emerald-600" : "text-rose-600"
+                    }`}
+                  >
                     {entry.type === "credit" ? "+" : "-"}₹{entry.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
-          </Table></div>
-        </CardContent>
+          </Table>
+        </div>
       </Card>
-      </div>
 
+      {/* Recharge Modal Dialog */}
       <Dialog open={rechargeOpen} onOpenChange={setRechargeOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-md rounded-2xl p-6">
           <DialogHeader>
-            <DialogTitle>Recharge Wallet</DialogTitle>
-            <DialogDescription>Add funds to your wallet</DialogDescription>
+            <DialogTitle className="text-lg font-bold text-slate-900">Recharge Wallet</DialogTitle>
+            <DialogDescription className="text-xs text-slate-500">
+              Add prepaid credit to dispatch shipments without interruption.
+            </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
+
+          <div className="space-y-4 pt-2">
             <div>
-              <Label className="text-sm font-medium">Amount</Label>
-              <div className="flex gap-2 mt-2">
-                {presets.map(p => (
-                  <Button key={p} variant={amount === String(p) ? "default" : "outline"} size="sm" onClick={() => setAmount(String(p))}>
+              <Label className="text-xs font-semibold text-slate-700">Quick Recharge Presets</Label>
+              <div className="grid grid-cols-3 gap-2 mt-2">
+                {presets.map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => setAmount(String(p))}
+                    className={`h-9 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                      amount === String(p)
+                        ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                        : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                    }`}
+                  >
                     ₹{p.toLocaleString("en-IN")}
-                  </Button>
+                  </button>
                 ))}
               </div>
-              <Input className="mt-2" placeholder="Custom amount" value={amount} onChange={e => setAmount(e.target.value)} />
+              <Input
+                className="mt-2.5 h-10 rounded-xl text-xs font-bold tabular-nums"
+                placeholder="Or enter custom amount (e.g. 15000)"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+              />
             </div>
+
             <div>
-              <Label className="text-sm font-medium">Payment Method</Label>
-              <div className="flex gap-2 mt-2">
-                <Button variant={method === "upi" ? "default" : "outline"} size="sm" onClick={() => setMethod("upi")}>
-                  <SmartphoneIcon className="size-4" /> UPI
-                </Button>
-                <Button variant={method === "card" ? "default" : "outline"} size="sm" onClick={() => setMethod("card")}>
-                  <CreditCardIcon className="size-4" /> Card
-                </Button>
+              <Label className="text-xs font-semibold text-slate-700">Payment Gateway</Label>
+              <div className="grid grid-cols-2 gap-2 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setMethod("upi")}
+                  className={`flex items-center justify-center gap-2 h-10 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    method === "upi"
+                      ? "bg-blue-50 text-blue-700 border-blue-300"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  <SmartphoneIcon className="size-4" /> UPI / QR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMethod("card")}
+                  className={`flex items-center justify-center gap-2 h-10 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    method === "card"
+                      ? "bg-blue-50 text-blue-700 border-blue-300"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  <CreditCardIcon className="size-4" /> Debit / Card
+                </button>
               </div>
             </div>
           </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setRechargeOpen(false)}>Cancel</Button>
-            <Button onClick={handleRecharge} disabled={processing || !amount}>
-              {processing ? "Processing..." : "Recharge"}
+
+          <DialogFooter className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+            <Button
+              variant="outline"
+              className="rounded-xl text-xs font-semibold"
+              onClick={() => setRechargeOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+              onClick={handleRecharge}
+              disabled={processing || !amount}
+            >
+              {processing ? "Processing Recharge..." : `Add ₹${amount || "0"} to Wallet`}
             </Button>
           </DialogFooter>
         </DialogContent>
