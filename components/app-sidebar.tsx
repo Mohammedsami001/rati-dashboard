@@ -133,29 +133,25 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" className="border-r border-[#EAEFF5] bg-white" {...props}>
       {/* Brand Header */}
-      <SidebarHeader className="h-16 border-b border-[#EAEFF5] px-4 flex justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:items-center">
-        <SidebarMenu className="group-data-[collapsible=icon]:items-center">
-          <SidebarMenuItem className="flex justify-center">
-            <Link
-              href="/home"
-              className="flex items-center gap-3 group px-1 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:justify-center"
-              title="Rati Logistics"
-            >
-              {/* Vibrant blue squircle mark */}
-              <div className="flex aspect-square size-9 group-data-[collapsible=icon]:size-8.5 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-blue-500 text-white shadow-sm shadow-blue-500/20 shrink-0">
-                <span className="text-base font-black tracking-tight">R</span>
-              </div>
-              <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-                <span className="truncate font-bold text-slate-900 text-[15px] tracking-tight">
-                  Rati Logistics
-                </span>
-                <span className="truncate text-[11px] text-slate-400 font-medium">
-                  Aarav Naturals
-                </span>
-              </div>
-            </Link>
-          </SidebarMenuItem>
-        </SidebarMenu>
+      <SidebarHeader className="h-16 border-b border-[#EAEFF5] px-3.5 flex flex-col justify-center items-start group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:items-center">
+        <Link
+          href="/home"
+          className="flex items-center gap-3 group w-full group-data-[collapsible=icon]:justify-center"
+          title="Rati Logistics"
+        >
+          {/* Vibrant blue squircle mark */}
+          <div className="flex aspect-square size-9 group-data-[collapsible=icon]:size-8.5 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-blue-500 text-white shadow-sm shadow-blue-500/20 shrink-0">
+            <span className="text-base font-black tracking-tight">R</span>
+          </div>
+          <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
+            <span className="truncate font-bold text-slate-900 text-[15px] tracking-tight">
+              Rati Logistics
+            </span>
+            <span className="truncate text-[11px] text-slate-400 font-medium">
+              Aarav Naturals
+            </span>
+          </div>
+        </Link>
       </SidebarHeader>
 
       {/* Navigation Content */}
