@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/collapsible"
 import {
   ChevronRightIcon,
+  ChevronDownIcon,
   WalletIcon,
   PackageIcon,
   TruckIcon,
@@ -42,7 +43,6 @@ import {
   BellIcon,
   LogOutIcon,
   HelpCircleIcon,
-  LayersIcon,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -53,14 +53,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
 interface NavItem {
   title: string
   url: string
   icon: any
-  badge?: number | string
-  items?: { title: string; url: string; badge?: number | string }[]
+  items?: { title: string; url: string }[]
 }
 
 interface NavGroup {
@@ -77,7 +77,6 @@ const navGroups: NavGroup[] = [
         title: "Orders",
         url: "/orders",
         icon: ClipboardListIcon,
-        badge: 2,
         items: [
           { title: "All Orders", url: "/orders" },
           { title: "New", url: "/orders?tab=new" },
@@ -93,7 +92,7 @@ const navGroups: NavGroup[] = [
     label: "Shipping",
     items: [
       { title: "Shipments", url: "/shipments", icon: TruckIcon },
-      { title: "NDR & Returns", url: "/ndr", icon: PackageIcon, badge: 4 },
+      { title: "NDR & Returns", url: "/ndr", icon: PackageIcon },
       { title: "Rate Calculator", url: "/rate-calculator", icon: CalculatorIcon },
     ],
   },
@@ -129,17 +128,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const { balance } = useWallet()
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({})
-  const { isMobile } = useSidebar()
+  const { isMobile, state } = useSidebar()
 
   return (
     <Sidebar collapsible="icon" className="border-r border-[#EAEFF5] bg-white" {...props}>
       {/* Brand Header */}
-      <SidebarHeader className="h-16 border-b border-[#EAEFF5] px-4 flex justify-center">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <Link href="/home" className="flex items-center gap-3 group px-1">
+      <SidebarHeader className="h-16 border-b border-[#EAEFF5] px-4 flex justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:items-center">
+        <SidebarMenu className="group-data-[collapsible=icon]:items-center">
+          <SidebarMenuItem className="flex justify-center">
+            <Link
+              href="/home"
+              className="flex items-center gap-3 group px-1 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:justify-center"
+              title="Rati Logistics"
+            >
               {/* Vibrant blue squircle mark */}
-              <div className="flex aspect-square size-9 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-blue-500 text-white shadow-sm shadow-blue-500/20 shrink-0">
+              <div className="flex aspect-square size-9 group-data-[collapsible=icon]:size-8.5 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-blue-500 text-white shadow-sm shadow-blue-500/20 shrink-0">
                 <span className="text-base font-black tracking-tight">R</span>
               </div>
               <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
@@ -156,13 +159,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
 
       {/* Navigation Content */}
-      <SidebarContent className="px-3 py-4 space-y-6">
+      <SidebarContent className="px-3 py-4 space-y-6 group-data-[collapsible=icon]:px-1 group-data-[collapsible=icon]:py-3 group-data-[collapsible=icon]:space-y-3">
         {navGroups.map((group) => (
-          <SidebarGroup key={group.label} className="p-0">
+          <SidebarGroup key={group.label} className="p-0 group-data-[collapsible=icon]:p-0">
             <SidebarGroupLabel className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-3 mb-1.5 group-data-[collapsible=icon]:hidden">
               {group.label}
             </SidebarGroupLabel>
-            <SidebarMenu className="gap-1">
+            <SidebarMenu className="gap-1 group-data-[collapsible=icon]:items-center">
               {group.items.map((item) => {
                 const itemBase = item.url.split("?")[0]
                 const isItemActive =
@@ -172,46 +175,75 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 if (item.items) {
                   const isOpen = openSections[item.title] ?? isItemActive
                   return (
-                    <Collapsible
+                    <SidebarMenuItem
                       key={item.title}
-                      open={isOpen}
-                      onOpenChange={(open) =>
-                        setOpenSections((prev) => ({ ...prev, [item.title]: open }))
-                      }
-                      className="group/collapsible"
+                      className="w-full flex flex-col group-data-[collapsible=icon]:items-center"
                     >
-                      <SidebarMenuItem>
-                        <CollapsibleTrigger
-                          className={cn(
-                            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
-                            isItemActive
-                              ? "bg-blue-50 text-blue-700 font-semibold"
-                              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                          )}
+                      <Tooltip>
+                        <TooltipTrigger
+                          render={
+                            <div
+                              className={cn(
+                                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-all group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center",
+                                isItemActive
+                                  ? "bg-blue-50 text-blue-700 font-semibold"
+                                  : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                              )}
+                            />
+                          }
                         >
-                          <item.icon
-                            className={cn(
-                              "size-4 shrink-0 transition-colors",
-                              isItemActive ? "text-blue-600" : "text-slate-400 group-hover:text-slate-700"
-                            )}
-                          />
-                          <span className="flex-1 text-left truncate group-data-[collapsible=icon]:hidden">
-                            {item.title}
-                          </span>
-                          {item.badge && (
-                            <span className="flex size-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white group-data-[collapsible=icon]:hidden">
-                              {item.badge}
+                          {/* Left: Link with Icon & Label - navigates directly to Orders page */}
+                          <Link
+                            href={item.url}
+                            className="flex items-center gap-3 flex-1 min-w-0 py-0.5 group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+                            title={item.title}
+                          >
+                            <item.icon
+                              className={cn(
+                                "size-4 shrink-0 transition-colors",
+                                isItemActive ? "text-blue-600" : "text-slate-500 group-hover:text-slate-900"
+                              )}
+                            />
+                            <span className="truncate group-data-[collapsible=icon]:hidden">
+                              {item.title}
                             </span>
-                          )}
-                          <ChevronRightIcon
-                            className={cn(
-                              "size-4 shrink-0 text-slate-400 transition-transform duration-200 group-data-[collapsible=icon]:hidden",
-                              isOpen && "rotate-90"
-                            )}
-                          />
-                        </CollapsibleTrigger>
-                        <CollapsibleContent>
-                          <SidebarMenuSub className="ml-4 pl-3 my-1 border-l border-slate-100 gap-1">
+                          </Link>
+
+                          {/* Right: Expand/Collapse Arrow Button - ONLY expands/collapses submenu */}
+                          <button
+                            type="button"
+                            aria-label={isOpen ? "Collapse orders menu" : "Expand orders menu"}
+                            onClick={(e) => {
+                              e.preventDefault()
+                              e.stopPropagation()
+                              setOpenSections((prev) => ({ ...prev, [item.title]: !isOpen }))
+                            }}
+                            className="p-1 -mr-1 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-200/50 transition-colors cursor-pointer group-data-[collapsible=icon]:hidden"
+                          >
+                            <ChevronDownIcon
+                              className={cn(
+                                "size-4 transition-transform duration-200 ease-in-out stroke-[2]",
+                                isOpen ? "rotate-180 text-slate-800" : "rotate-0 text-slate-500"
+                              )}
+                            />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="right" align="center" hidden={state !== "collapsed" || isMobile}>
+                          {item.title}
+                        </TooltipContent>
+                      </Tooltip>
+
+                      {/* Submenu with subtle vertical border line and smooth lightweight animation */}
+                      <div
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-200 ease-in-out w-full group-data-[collapsible=icon]:hidden",
+                          isOpen && state !== "collapsed"
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="ml-5 pl-4 my-1 border-l border-slate-200/90 flex flex-col gap-0.5">
                             {item.items.map((subItem) => {
                               const currentTab = new URLSearchParams(search).get("tab") || "all"
                               const isSubActive =
@@ -223,35 +255,35 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                   : pathname === subItem.url
 
                               return (
-                                <SidebarMenuSubItem key={subItem.title}>
-                                  <SidebarMenuSubButton
-                                    render={<Link href={subItem.url} />}
-                                    className={cn(
-                                      "rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
-                                      isSubActive
-                                        ? "text-blue-700 font-semibold bg-blue-50/70"
-                                        : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
-                                    )}
-                                  >
-                                    <span>{subItem.title}</span>
-                                  </SidebarMenuSubButton>
-                                </SidebarMenuSubItem>
+                                <Link
+                                  key={subItem.title}
+                                  href={subItem.url}
+                                  className={cn(
+                                    "rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors block text-left",
+                                    isSubActive
+                                      ? "text-blue-600 font-semibold"
+                                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50/80"
+                                  )}
+                                >
+                                  <span>{subItem.title}</span>
+                                </Link>
                               )
                             })}
-                          </SidebarMenuSub>
-                        </CollapsibleContent>
-                      </SidebarMenuItem>
-                    </Collapsible>
+                          </div>
+                        </div>
+                      </div>
+                    </SidebarMenuItem>
                   )
                 }
 
                 return (
-                  <SidebarMenuItem key={item.title}>
+                  <SidebarMenuItem key={item.title} className="w-full flex justify-center">
                     <SidebarMenuButton
                       render={<Link href={item.url} />}
                       tooltip={item.title}
+                      isActive={pathname === item.url}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                        "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center",
                         pathname === item.url
                           ? "bg-blue-50 text-blue-700 font-semibold"
                           : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
@@ -268,11 +300,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       <span className="flex-1 truncate group-data-[collapsible=icon]:hidden">
                         {item.title}
                       </span>
-                      {item.badge && (
-                        <span className="flex size-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white group-data-[collapsible=icon]:hidden">
-                          {item.badge}
-                        </span>
-                      )}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )
@@ -283,40 +310,54 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
 
       {/* Sidebar Footer with Wallet preview card & User Profile */}
-      <SidebarFooter className="border-t border-[#EAEFF5] p-3 space-y-2">
+      <SidebarFooter className="border-t border-[#EAEFF5] p-3 space-y-2 group-data-[collapsible=icon]:p-1.5 group-data-[collapsible=icon]:space-y-2">
         {/* Quick Wallet Card */}
-        <Link
-          href="/wallet"
-          className="flex items-center gap-3 rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50 to-slate-100/60 p-2.5 transition-all hover:border-blue-300 hover:shadow-xs group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2"
-        >
-          <div className="flex size-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs shrink-0">
-            <WalletIcon className="size-4" />
-          </div>
-          <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-            <span className="text-[11px] font-medium text-slate-500">Wallet Balance</span>
-            <span className="text-xs font-bold text-slate-900 tabular-nums">
-              ₹{balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
-            </span>
-          </div>
-        </Link>
+        <SidebarMenu className="group-data-[collapsible=icon]:items-center">
+          <SidebarMenuItem className="flex justify-center">
+            <SidebarMenuButton
+              render={<Link href="/wallet" />}
+              tooltip={`Wallet: ₹${balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`}
+              className="flex w-full items-center gap-3 rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50 to-slate-100/60 p-2.5 transition-all hover:border-blue-300 hover:shadow-xs group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:justify-center"
+            >
+              <div className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs shrink-0 group-data-[collapsible=icon]:size-8">
+                <WalletIcon className="size-3.5 group-data-[collapsible=icon]:size-4" />
+              </div>
+              <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
+                <span className="text-[11px] font-medium text-slate-500">Wallet Balance</span>
+                <span className="text-xs font-bold text-slate-900 tabular-nums">
+                  ₹{balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                </span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
 
         {/* User Pill Menu */}
-        <SidebarMenu>
-          <SidebarMenuItem>
+        <SidebarMenu className="group-data-[collapsible=icon]:items-center">
+          <SidebarMenuItem className="flex justify-center">
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-slate-50 transition-colors cursor-pointer outline-none">
-                <Avatar className="size-8 rounded-full border border-slate-200 shrink-0">
-                  <AvatarImage src="" alt="Arjun Sharma" />
-                  <AvatarFallback className="bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-bold">
-                    AS
-                  </AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-                  <span className="truncate text-xs font-semibold text-slate-900">Arjun Sharma</span>
-                  <span className="truncate text-[11px] text-slate-400">Owner</span>
-                </div>
-                <ChevronRightIcon className="size-4 text-slate-400 ml-auto group-data-[collapsible=icon]:hidden" />
-              </DropdownMenuTrigger>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-slate-50 transition-colors cursor-pointer outline-none group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center">
+                      <Avatar className="size-8 rounded-full border border-slate-200 shrink-0">
+                        <AvatarImage src="" alt="Arjun Sharma" />
+                        <AvatarFallback className="bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-bold">
+                          AS
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
+                        <span className="truncate text-xs font-semibold text-slate-900">Arjun Sharma</span>
+                        <span className="truncate text-[11px] text-slate-400">Owner</span>
+                      </div>
+                      <ChevronRightIcon className="size-4 text-slate-400 ml-auto group-data-[collapsible=icon]:hidden" />
+                    </DropdownMenuTrigger>
+                  }
+                />
+                <TooltipContent side="right" align="center" hidden={state !== "collapsed" || isMobile}>
+                  Arjun Sharma (Owner)
+                </TooltipContent>
+              </Tooltip>
               <DropdownMenuContent
                 side={isMobile ? "bottom" : "right"}
                 align="end"

@@ -46,7 +46,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <WalletProvider>
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset className="bg-[#F4F6F9] min-h-screen flex flex-col">
+        <SidebarInset className="bg-[#F4F6F9] min-h-screen flex flex-col min-w-0 overflow-x-hidden">
           {/* Minimal, modern top navigation matching reference */}
           <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#EAEFF5] bg-white/90 px-4 sm:px-6 backdrop-blur-md">
             {/* Left section: Sidebar trigger & modern pill search */}

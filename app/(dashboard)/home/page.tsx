@@ -259,7 +259,7 @@ export default function HomePage() {
             title="Orders today"
             value={ordersToday}
             change="+12%"
-            positive={true}
+            positiveIsGood={true}
             icon={<PackageIcon className="size-5" />}
             iconBg="bg-blue-50"
             iconColor="text-blue-600"
@@ -270,7 +270,7 @@ export default function HomePage() {
             title="Revenue today"
             value={formatCurrency(revenueToday)}
             change="+8.2%"
-            positive={true}
+            positiveIsGood={true}
             icon={<IndianRupeeIcon className="size-5" />}
             iconBg="bg-emerald-50"
             iconColor="text-emerald-600"
@@ -281,7 +281,7 @@ export default function HomePage() {
             title="Pending to ship"
             value={pendingToShip}
             change="-3"
-            positive={false}
+            positiveIsGood={true}
             icon={<ClockIcon className="size-5" />}
             iconBg="bg-amber-50"
             iconColor="text-amber-600"
@@ -292,7 +292,7 @@ export default function HomePage() {
             title="In transit"
             value={inTransit}
             change="+5"
-            positive={true}
+            positiveIsGood={true}
             icon={<TruckIcon className="size-5" />}
             iconBg="bg-indigo-50"
             iconColor="text-indigo-600"
@@ -303,7 +303,7 @@ export default function HomePage() {
             title="Delivered today"
             value={deliveredToday}
             change="+7"
-            positive={true}
+            positiveIsGood={true}
             icon={<CheckCircle2Icon className="size-5" />}
             iconBg="bg-teal-50"
             iconColor="text-teal-600"
@@ -314,7 +314,7 @@ export default function HomePage() {
             title="Wallet balance"
             value={formatCurrency(walletBalance)}
             change="-₹2,340"
-            positive={false}
+            positiveIsGood={true}
             icon={<WalletIcon className="size-5" />}
             iconBg="bg-purple-50"
             iconColor="text-purple-600"

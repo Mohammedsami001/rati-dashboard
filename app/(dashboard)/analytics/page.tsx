@@ -95,7 +95,7 @@ export default function AnalyticsPage() {
           title="Delivery Success Rate"
           value={`${deliverySuccessRate}%`}
           change="+3.4%"
-          positive={true}
+          positiveIsGood={true}
           icon={<CheckCircle2Icon className="size-5" />}
           iconBg="bg-emerald-50"
           iconColor="text-emerald-600"
@@ -106,7 +106,7 @@ export default function AnalyticsPage() {
           title="RTO Return Percentage"
           value={`${rtoPercentage}%`}
           change="-0.8%"
-          positive={true}
+          positiveIsGood={true}
           icon={<RotateCcwIcon className="size-5" />}
           iconBg="bg-amber-50"
           iconColor="text-amber-600"
@@ -117,7 +117,7 @@ export default function AnalyticsPage() {
           title="Avg Delivery Time"
           value="3.2 days"
           change="-0.4 days"
-          positive={true}
+          positiveIsGood={true}
           icon={<ClockIcon className="size-5" />}
           iconBg="bg-blue-50"
           iconColor="text-blue-600"
@@ -128,7 +128,7 @@ export default function AnalyticsPage() {
           title="Repeat Customer Rate"
           value="24.5%"
           change="+2.1%"
-          positive={true}
+          positiveIsGood={true}
           icon={<UsersIcon className="size-5" />}
           iconBg="bg-purple-50"
           iconColor="text-purple-600"
