@@ -119,9 +119,9 @@ export default function AnalyticsPage() {
           change="-0.4 days"
           positiveIsGood={true}
           icon={<ClockIcon className="size-5" />}
-          iconBg="bg-blue-50"
-          iconColor="text-blue-600"
-          sparklineColor="#2563EB"
+          iconBg="bg-slate-100"
+          iconColor="text-slate-700"
+          sparklineColor="#1E40AF"
           sparklineData={[4.2, 4.0, 3.8, 3.6, 3.5, 3.3, 3.2]}
         />
         <KpiCard
@@ -130,9 +130,9 @@ export default function AnalyticsPage() {
           change="+2.1%"
           positiveIsGood={true}
           icon={<UsersIcon className="size-5" />}
-          iconBg="bg-purple-50"
-          iconColor="text-purple-600"
-          sparklineColor="#8B5CF6"
+          iconBg="bg-slate-100"
+          iconColor="text-slate-700"
+          sparklineColor="#64748B"
           sparklineData={[20, 21, 22, 22.5, 23, 24, 24.5]}
         />
       </div>
@@ -148,13 +148,13 @@ export default function AnalyticsPage() {
               +18.2% vs last month
             </span>
           </div>
-          <ChartContainer config={{ revenue: { label: "Revenue", color: "#2563EB" } }} className="h-[250px] w-full aspect-auto">
+          <ChartContainer config={{ revenue: { label: "Revenue", color: "#1E40AF" } }} className="h-[250px] w-full aspect-auto">
             <LineChart data={revenueTrend}>
               <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
               <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
               <ChartTooltip content={<ChartTooltipContent />} />
-              <Line type="monotone" dataKey="revenue" stroke="#2563EB" strokeWidth={2.5} dot={{ r: 3, fill: "#2563EB" }} />
+              <Line type="monotone" dataKey="revenue" stroke="#1E40AF" strokeWidth={2.5} dot={{ r: 3, fill: "#1E40AF" }} />
             </LineChart>
           </ChartContainer>
         </Card>
@@ -166,13 +166,13 @@ export default function AnalyticsPage() {
             </CardTitle>
             <span className="text-xs text-slate-400">Top Destinations</span>
           </div>
-          <ChartContainer config={{ orders: { label: "Orders", color: "#2563EB" } }} className="h-[250px] w-full aspect-auto">
+          <ChartContainer config={{ orders: { label: "Orders", color: "#1E40AF" } }} className="h-[250px] w-full aspect-auto">
             <BarChart data={ordersByState} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" horizontal={false} />
               <XAxis type="number" tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
               <YAxis dataKey="state" type="category" tick={{ fontSize: 10, fill: "#64748B" }} width={90} axisLine={false} tickLine={false} />
               <ChartTooltip content={<ChartTooltipContent />} />
-              <Bar dataKey="orders" fill="#2563EB" radius={[0, 6, 6, 0]} />
+              <Bar dataKey="orders" fill="#1E40AF" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ChartContainer>
         </Card>

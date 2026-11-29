@@ -154,7 +154,7 @@ export default function RateCalculatorPage() {
             )}
 
             <Button
-              className="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs gap-2"
+              className="w-full h-10 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-semibold text-xs shadow-xs gap-2 cursor-pointer"
               onClick={handleCalculate}
             >
               <CalculatorIcon className="size-4" />
@@ -171,12 +171,12 @@ export default function RateCalculatorPage() {
             </span>
 
             {/* Blue Dart Surface */}
-            <Card className="bg-white border-2 border-blue-600/90 rounded-2xl p-5 shadow-sm space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-xl tracking-tight">
+            <Card className="bg-white border-2 border-slate-800 rounded-2xl p-5 shadow-sm space-y-3 relative overflow-hidden">
+              <div className="absolute top-0 right-0 bg-slate-900 text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-xl tracking-tight">
                 Recommended
               </div>
               <div className="flex items-center gap-2.5">
-                <div className="size-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="size-8 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center font-bold">
                   <TruckIcon className="size-4" />
                 </div>
                 <div>

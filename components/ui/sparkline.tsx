@@ -9,7 +9,7 @@ interface SparklineProps {
 
 export function Sparkline({
   data,
-  color = "#2563EB",
+  color = "#1E40AF",
   className,
 }: SparklineProps) {
   // If no data or insufficient points, handle gracefully without fabricating data

@@ -169,10 +169,10 @@ export function KpiCard({
   positive,
   subtitle = "vs yesterday",
   icon,
-  iconBg = "bg-blue-50",
-  iconColor = "text-blue-600",
+  iconBg = "bg-slate-100",
+  iconColor = "text-slate-700",
   sparklineData,
-  sparklineColor = "#2563EB",
+  sparklineColor = "#1E40AF",
   className,
 }: KpiCardProps) {
   const { direction, sentiment, displayChange } = resolveTrend({

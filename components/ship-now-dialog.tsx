@@ -100,7 +100,7 @@ export function ShipNowDialog({
             <DialogTitle className="text-lg font-bold text-slate-900">
               Ship Order — {orderId}
             </DialogTitle>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
               Step {step} of 5
             </span>
           </div>
@@ -132,7 +132,7 @@ export function ShipNowDialog({
             </div>
             <div className="flex justify-end pt-2">
               <Button
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold gap-1.5"
+                className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold gap-1.5 cursor-pointer"
                 onClick={() => setStep(2)}
               >
                 Continue to Package <ArrowRightIcon className="size-3.5" />
@@ -184,21 +184,21 @@ export function ShipNowDialog({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 text-xs flex justify-between">
-              <span className="text-blue-900">
-                Volumetric Weight: <strong>{volumetricWeight.toFixed(2)} kg</strong>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs flex justify-between">
+              <span className="text-slate-700">
+                Volumetric Weight: <strong className="text-slate-900">{volumetricWeight.toFixed(2)} kg</strong>
               </span>
-              <span className="text-blue-900 font-bold">
+              <span className="text-slate-900 font-bold">
                 Chargeable Weight: {chargeableWeight.toFixed(2)} kg
               </span>
             </div>
 
             <div className="flex justify-between pt-2">
-              <Button variant="outline" className="h-9 rounded-xl text-xs" onClick={() => setStep(1)}>
+              <Button variant="outline" className="h-9 rounded-xl text-xs cursor-pointer" onClick={() => setStep(1)}>
                 Back
               </Button>
               <Button
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold gap-1.5"
+                className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold gap-1.5 cursor-pointer"
                 onClick={() => setStep(3)}
               >
                 View Courier Rates <ArrowRightIcon className="size-3.5" />
@@ -222,20 +222,20 @@ export function ShipNowDialog({
               <div
                 className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                   selectedService === "Surface"
-                    ? "border-blue-600 bg-blue-50/40 shadow-xs"
+                    ? "border-slate-800 bg-slate-50/60 shadow-xs"
                     : "border-slate-200 hover:bg-slate-50"
                 }`}
                 onClick={() => setSelectedService("Surface")}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-xl bg-blue-100/70 text-blue-700 flex items-center justify-center">
+                    <div className="size-9 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
                       <TruckIcon className="size-4" />
                     </div>
                     <div>
                       <div className="font-bold text-sm text-slate-900 flex items-center gap-2">
                         Blue Dart Surface
-                        <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold text-slate-800 bg-slate-200 px-2 py-0.5 rounded-full">
                           Best Value
                         </span>
                       </div>
@@ -253,14 +253,14 @@ export function ShipNowDialog({
               <div
                 className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                   selectedService === "Air"
-                    ? "border-blue-600 bg-blue-50/40 shadow-xs"
+                    ? "border-slate-800 bg-slate-50/60 shadow-xs"
                     : "border-slate-200 hover:bg-slate-50"
                 }`}
                 onClick={() => setSelectedService("Air")}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-xl bg-sky-100/70 text-sky-700 flex items-center justify-center">
+                    <div className="size-9 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
                       <PlaneIcon className="size-4" />
                     </div>
                     <div>
@@ -289,7 +289,7 @@ export function ShipNowDialog({
                   Back
                 </Button>
                 <Button
-                  className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs"
+                  className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold shadow-xs cursor-pointer"
                   onClick={handleShip}
                   disabled={processing || walletBalance < selectedPrice}
                 >
@@ -326,7 +326,7 @@ export function ShipNowDialog({
                   <div
                     key={s.id}
                     className={`p-3 rounded-xl border text-center cursor-pointer transition-all ${
-                      pickupSchedule === s.id ? "border-blue-600 bg-blue-50/50" : "border-slate-200"
+                      pickupSchedule === s.id ? "border-slate-800 bg-slate-100/70" : "border-slate-200"
                     }`}
                     onClick={() => setPickupSchedule(s.id as any)}
                   >
@@ -340,11 +340,11 @@ export function ShipNowDialog({
             </div>
 
             <div className="flex justify-between pt-2">
-              <Button variant="outline" className="h-9 rounded-xl text-xs" onClick={() => setStep(5)}>
+              <Button variant="outline" className="h-9 rounded-xl text-xs cursor-pointer" onClick={() => setStep(5)}>
                 I'll schedule later
               </Button>
               <Button
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+                className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold cursor-pointer"
                 onClick={() => setStep(5)}
               >
                 Confirm Pickup Slot
@@ -373,7 +373,7 @@ export function ShipNowDialog({
             <div className="flex items-center justify-center gap-3 pt-2">
               <Button
                 variant="outline"
-                className="h-9 rounded-xl text-xs font-semibold"
+                className="h-9 rounded-xl text-xs font-semibold cursor-pointer"
                 onClick={() => {
                   reset()
                   onOpenChange(false)
@@ -382,7 +382,7 @@ export function ShipNowDialog({
                 Close Window
               </Button>
               <Button
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold gap-1.5"
+                className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold gap-1.5 cursor-pointer"
                 onClick={() => {
                   reset()
                   onOpenChange(false)

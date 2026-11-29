@@ -68,7 +68,7 @@ export default function WalletPage() {
         actions={
           <Button
             size="sm"
-            className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs gap-1.5"
+            className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-semibold text-xs shadow-xs gap-1.5 cursor-pointer"
             onClick={() => setRechargeOpen(true)}
           >
             <PlusIcon className="size-3.5" />
@@ -78,8 +78,8 @@ export default function WalletPage() {
       />
 
       {/* Hero Balance Card */}
-      <Card className="bg-gradient-to-tr from-slate-900 to-slate-800 text-white border-none rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 size-64 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
+      <Card className="bg-gradient-to-tr from-slate-950 via-slate-900 to-slate-800 text-white border-none rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 size-64 rounded-full bg-slate-700/20 blur-3xl pointer-events-none" />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
             <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
@@ -95,7 +95,7 @@ export default function WalletPage() {
 
           <div className="flex items-center gap-3">
             <Button
-              className="h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-xs gap-2"
+              className="h-10 px-5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-semibold text-xs shadow-xs gap-2 cursor-pointer"
               onClick={() => setRechargeOpen(true)}
             >
               <WalletIcon className="size-4" />
@@ -200,7 +200,7 @@ export default function WalletPage() {
                     onClick={() => setAmount(String(p))}
                     className={`h-9 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                       amount === String(p)
-                        ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                        ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                         : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
                     }`}
                   >
@@ -224,7 +224,7 @@ export default function WalletPage() {
                   onClick={() => setMethod("upi")}
                   className={`flex items-center justify-center gap-2 h-10 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     method === "upi"
-                      ? "bg-blue-50 text-blue-700 border-blue-300"
+                      ? "bg-slate-100 text-slate-900 border-slate-800"
                       : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -235,7 +235,7 @@ export default function WalletPage() {
                   onClick={() => setMethod("card")}
                   className={`flex items-center justify-center gap-2 h-10 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     method === "card"
-                      ? "bg-blue-50 text-blue-700 border-blue-300"
+                      ? "bg-slate-100 text-slate-900 border-slate-800"
                       : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -248,13 +248,13 @@ export default function WalletPage() {
           <DialogFooter className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
             <Button
               variant="outline"
-              className="rounded-xl text-xs font-semibold"
+              className="rounded-xl text-xs font-semibold cursor-pointer"
               onClick={() => setRechargeOpen(false)}
             >
               Cancel
             </Button>
             <Button
-              className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+              className="rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold cursor-pointer"
               onClick={handleRecharge}
               disabled={processing || !amount}
             >

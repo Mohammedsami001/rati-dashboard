@@ -139,8 +139,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           className="flex items-center gap-3 group w-full group-data-[collapsible=icon]:justify-center"
           title="Rati Logistics"
         >
-          {/* Vibrant blue squircle mark */}
-          <div className="flex aspect-square size-9 group-data-[collapsible=icon]:size-8.5 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-blue-500 text-white shadow-sm shadow-blue-500/20 shrink-0">
+          {/* Vibrant refined dark navy squircle mark */}
+          <div className="flex aspect-square size-9 group-data-[collapsible=icon]:size-8.5 items-center justify-center rounded-xl bg-gradient-to-tr from-slate-950 via-blue-950 to-blue-900 text-white shadow-xs shrink-0">
             <span className="text-base font-black tracking-tight">R</span>
           </div>
           <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
@@ -182,8 +182,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                               className={cn(
                                 "flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-all group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center",
                                 isItemActive
-                                  ? "bg-blue-50 text-blue-700 font-semibold"
-                                  : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                                  ? "bg-slate-100 text-blue-900 font-semibold"
+                                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                               )}
                             />
                           }
@@ -197,7 +197,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                             <item.icon
                               className={cn(
                                 "size-4 shrink-0 transition-colors",
-                                isItemActive ? "text-blue-600" : "text-slate-500 group-hover:text-slate-900"
+                                isItemActive ? "text-blue-900" : "text-slate-400 group-hover:text-slate-700"
                               )}
                             />
                             <span className="truncate group-data-[collapsible=icon]:hidden">
@@ -257,7 +257,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                   className={cn(
                                     "rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors block text-left",
                                     isSubActive
-                                      ? "text-blue-600 font-semibold"
+                                      ? "text-blue-900 font-semibold bg-slate-100/80"
                                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-50/80"
                                   )}
                                 >
@@ -281,7 +281,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       className={cn(
                         "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center",
                         pathname === item.url
-                          ? "bg-blue-50 text-blue-700 font-semibold"
+                          ? "bg-slate-100 text-blue-900 font-semibold"
                           : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       )}
                     >
@@ -289,7 +289,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         className={cn(
                           "size-4 shrink-0 transition-colors",
                           pathname === item.url
-                            ? "text-blue-600"
+                            ? "text-blue-900"
                             : "text-slate-400 group-hover:text-slate-700"
                         )}
                       />
@@ -313,9 +313,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton
               render={<Link href="/wallet" />}
               tooltip={`Wallet: ₹${balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`}
-              className="flex w-full items-center gap-3 rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50 to-slate-100/60 p-2.5 transition-all hover:border-blue-300 hover:shadow-xs group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:justify-center"
+              className="flex w-full items-center gap-3 rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50 to-slate-100/60 p-2.5 transition-all hover:border-slate-300 hover:shadow-xs group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:justify-center"
             >
-              <div className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs shrink-0 group-data-[collapsible=icon]:size-8">
+              <div className="flex size-7 items-center justify-center rounded-lg bg-slate-800 text-white shadow-xs shrink-0 group-data-[collapsible=icon]:size-8">
                 <WalletIcon className="size-3.5 group-data-[collapsible=icon]:size-4" />
               </div>
               <div className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
@@ -338,7 +338,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-slate-50 transition-colors cursor-pointer outline-none group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:justify-center">
                       <Avatar className="size-8 rounded-full border border-slate-200 shrink-0">
                         <AvatarImage src="" alt="Arjun Sharma" />
-                        <AvatarFallback className="bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-bold">
+                        <AvatarFallback className="bg-slate-800 text-white text-xs font-bold">
                           AS
                         </AvatarFallback>
                       </Avatar>

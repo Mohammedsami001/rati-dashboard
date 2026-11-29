@@ -59,7 +59,7 @@ export default function ChannelsPage() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="size-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
+                    <div className="size-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-sm">
                       {ch.name.charAt(0)}
                     </div>
                     <div>
@@ -86,7 +86,7 @@ export default function ChannelsPage() {
                 ) : (
                   <Button
                     size="sm"
-                    className="w-full h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+                    className="w-full h-8 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold cursor-pointer"
                     onClick={() => openConnect(ch.id)}
                   >
                     <PlusIcon className="size-3.5" /> Connect Channel
@@ -165,7 +165,7 @@ export default function ChannelsPage() {
               Cancel
             </Button>
             <Button
-              className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold"
+              className="rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold cursor-pointer"
               onClick={handleConnect}
             >
               {step < 3 ? "Next Step" : "Complete & Activate"}

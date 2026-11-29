@@ -120,7 +120,7 @@ export default function CustomersPage() {
               {filtered.map((c) => (
                 <TableRow key={c.id} className="hover:bg-slate-50/80 transition-colors group">
                   <TableCell className="font-semibold text-xs text-slate-900 px-5 py-3.5">
-                    <Link href={`/customers/${c.id}`} className="hover:text-blue-600 flex items-center gap-2">
+                    <Link href={`/customers/${c.id}`} className="hover:text-blue-900 transition-colors flex items-center gap-2">
                       <div className="size-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-[10px]">
                         {c.name.charAt(0)}
                       </div>
@@ -149,7 +149,7 @@ export default function CustomersPage() {
                   </TableCell>
                   <TableCell className="text-right py-3.5 pr-5">
                     <Link href={`/customers/${c.id}`}>
-                      <Button size="sm" variant="ghost" className="h-7 text-xs text-blue-600 hover:text-blue-700 gap-1">
+                      <Button size="sm" variant="ghost" className="h-7 text-xs text-slate-700 hover:text-blue-900 gap-1 cursor-pointer">
                         Profile <ArrowRightIcon className="size-3" />
                       </Button>
                     </Link>

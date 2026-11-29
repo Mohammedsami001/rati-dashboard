@@ -56,7 +56,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <SearchIcon className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                 <Input
                   placeholder="Search data, orders, AWB, customers..."
-                  className="w-full pl-9 pr-4 h-10 rounded-xl bg-slate-50/80 border-slate-200/80 focus:bg-white focus:border-blue-500 text-sm transition-all shadow-2xs"
+                  className="w-full pl-9 pr-4 h-10 rounded-xl bg-slate-50/80 border-slate-200/80 focus:bg-white focus:border-slate-400 text-sm transition-all shadow-2xs"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   onKeyDown={handleSearchKeyDown}
@@ -101,7 +101,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <DropdownMenuTrigger className="flex items-center gap-2.5 p-1 sm:px-2.5 sm:py-1 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer outline-none">
                   <Avatar className="size-8 rounded-full border border-slate-200">
                     <AvatarImage src="" alt="Arjun Sharma" />
-                    <AvatarFallback className="bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-semibold">
+                    <AvatarFallback className="bg-slate-800 text-white text-xs font-semibold">
                       AS
                     </AvatarFallback>
                   </Avatar>

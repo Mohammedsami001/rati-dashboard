@@ -254,7 +254,7 @@ export default function AddOrderPage() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-xl border-[#EAEFF5] text-xs font-semibold text-blue-600 hover:bg-blue-50 gap-1"
+                className="h-8 rounded-xl border-slate-200 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 gap-1 cursor-pointer"
                 onClick={addItem}
               >
                 <PlusIcon className="size-3.5" /> Add Item
@@ -400,7 +400,7 @@ export default function AddOrderPage() {
                   <div
                     className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
                       paymentMode === "prepaid"
-                        ? "border-blue-500 bg-blue-50/50"
+                        ? "border-slate-800 bg-slate-100/70"
                         : "border-slate-200 hover:bg-slate-50"
                     }`}
                     onClick={() => setPaymentMode("prepaid")}
@@ -419,7 +419,7 @@ export default function AddOrderPage() {
                   <div
                     className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
                       paymentMode === "cod"
-                        ? "border-blue-500 bg-blue-50/50"
+                        ? "border-slate-800 bg-slate-100/70"
                         : "border-slate-200 hover:bg-slate-50"
                     }`}
                     onClick={() => setPaymentMode("cod")}
@@ -472,13 +472,13 @@ export default function AddOrderPage() {
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold text-sm pt-2 border-t border-slate-100">
                   <span>Total Order Value:</span>
-                  <span className="text-blue-700 tabular-nums">{formatCurrency(totalAmount)}</span>
+                  <span className="text-slate-900 tabular-nums">{formatCurrency(totalAmount)}</span>
                 </div>
               </div>
 
               <div className="pt-2 flex flex-col gap-2">
                 <Button
-                  className="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs"
+                  className="w-full h-10 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-semibold text-xs shadow-xs cursor-pointer"
                   onClick={handleSubmit}
                   disabled={submitting}
                 >

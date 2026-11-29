@@ -121,7 +121,7 @@ export function LabelPreviewDialog({
             Close
           </Button>
           <Button
-            className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold gap-1.5 shadow-xs"
+            className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold gap-1.5 shadow-xs cursor-pointer"
             onClick={handlePrint}
           >
             <PrinterIcon className="size-3.5" />

@@ -132,11 +132,11 @@ export default function HomePage() {
   ]
 
   const ordersByStatus = [
-    { name: "New", value: 19, color: "#2563EB" },
+    { name: "New", value: 19, color: "#64748B" },
     { name: "Ready", value: 12, color: "#F59E0B" },
-    { name: "Pickup", value: 8, color: "#06B6D4" },
-    { name: "In Transit", value: 45, color: "#10B981" },
-    { name: "Out for Del", value: 22, color: "#8B5CF6" },
+    { name: "Pickup", value: 8, color: "#475569" },
+    { name: "In Transit", value: 45, color: "#1E40AF" },
+    { name: "Out for Del", value: 22, color: "#334155" },
     { name: "Delivered", value: 31, color: "#059669" },
     { name: "NDR", value: 4, color: "#EF4444" },
     { name: "RTO", value: 3, color: "#DC2626" },
@@ -243,7 +243,7 @@ export default function HomePage() {
 
               <Button
                 size="sm"
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-xs gap-1.5"
+                className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-medium text-xs shadow-xs gap-1.5 cursor-pointer"
                 onClick={() => router.push("/orders/add")}
               >
                 <PlusIcon className="size-3.5" />
@@ -261,9 +261,9 @@ export default function HomePage() {
             change="+12%"
             positiveIsGood={true}
             icon={<PackageIcon className="size-5" />}
-            iconBg="bg-blue-50"
-            iconColor="text-blue-600"
-            sparklineColor="#2563EB"
+            iconBg="bg-slate-100"
+            iconColor="text-slate-700"
+            sparklineColor="#1E40AF"
             sparklineData={[28, 32, 30, 42, 38, 45, 47]}
           />
           <KpiCard
@@ -294,9 +294,9 @@ export default function HomePage() {
             change="+5"
             positiveIsGood={true}
             icon={<TruckIcon className="size-5" />}
-            iconBg="bg-indigo-50"
-            iconColor="text-indigo-600"
-            sparklineColor="#6366F1"
+            iconBg="bg-slate-100"
+            iconColor="text-slate-700"
+            sparklineColor="#64748B"
             sparklineData={[110, 118, 122, 125, 128, 130, 132]}
           />
           <KpiCard
@@ -305,9 +305,9 @@ export default function HomePage() {
             change="+7"
             positiveIsGood={true}
             icon={<CheckCircle2Icon className="size-5" />}
-            iconBg="bg-teal-50"
-            iconColor="text-teal-600"
-            sparklineColor="#0D9488"
+            iconBg="bg-emerald-50"
+            iconColor="text-emerald-600"
+            sparklineColor="#10B981"
             sparklineData={[18, 22, 24, 28, 25, 30, 31]}
           />
           <KpiCard
@@ -316,9 +316,9 @@ export default function HomePage() {
             change="-₹2,340"
             positiveIsGood={true}
             icon={<WalletIcon className="size-5" />}
-            iconBg="bg-purple-50"
-            iconColor="text-purple-600"
-            sparklineColor="#8B5CF6"
+            iconBg="bg-slate-100"
+            iconColor="text-slate-700"
+            sparklineColor="#475569"
             sparklineData={[25000, 24000, 22500, 21000, 19800, 18900, 18420]}
           />
         </div>
@@ -390,7 +390,7 @@ export default function HomePage() {
                         size="sm"
                         variant={order.action === "Ship Now" ? "default" : "outline"}
                         className={`h-7 text-xs rounded-lg ${
-                          order.action === "Ship Now" ? "bg-blue-600 text-white" : ""
+                          order.action === "Ship Now" ? "bg-blue-900 hover:bg-blue-950 text-white" : ""
                         }`}
                         onClick={(e) => {
                           e.stopPropagation()
@@ -431,7 +431,7 @@ export default function HomePage() {
                           }
                         }}
                       >
-                        <TableCell className="font-semibold text-xs text-blue-600 px-5 py-3.5">
+                        <TableCell className="font-semibold text-xs text-slate-900 group-hover:text-blue-900 transition-colors px-5 py-3.5">
                           {order.id}
                         </TableCell>
                         <TableCell className="text-xs font-medium text-slate-900 py-3.5">
@@ -457,8 +457,8 @@ export default function HomePage() {
                             variant={order.action === "Ship Now" ? "default" : "outline"}
                             className={`h-7 text-xs rounded-lg font-medium ${
                               order.action === "Ship Now"
-                                ? "bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
-                                : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                                ? "bg-blue-900 hover:bg-blue-950 text-white shadow-xs cursor-pointer"
+                                : "border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
                             }`}
                             onClick={(e) => {
                               e.stopPropagation()
@@ -489,7 +489,7 @@ export default function HomePage() {
               <div className="p-3.5 border-t border-[#EAEFF5] bg-slate-50/40 text-center">
                 <Button
                   variant="ghost"
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50/60 h-8 gap-1"
+                  className="text-xs font-semibold text-slate-700 hover:text-blue-900 hover:bg-slate-100 h-8 gap-1 cursor-pointer"
                   onClick={() => router.push("/orders")}
                 >
                   View all 85 orders in Orders module <ArrowRightIcon className="size-3" />
@@ -553,14 +553,14 @@ export default function HomePage() {
               </div>
 
               {/* Wallet health teaser */}
-              <div className="mt-4 p-3.5 rounded-xl border border-blue-100 bg-blue-50/50 flex items-center justify-between">
+              <div className="mt-4 p-3.5 rounded-xl border border-slate-200 bg-slate-50/80 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <WalletIcon className="size-4 text-blue-600" />
-                  <span className="text-xs text-blue-900 font-medium">Auto-recharge inactive</span>
+                  <WalletIcon className="size-4 text-slate-600" />
+                  <span className="text-xs text-slate-700 font-medium">Auto-recharge inactive</span>
                 </div>
                 <Button
                   size="sm"
-                  className="h-7 text-xs rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium"
+                  className="h-7 text-xs rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-medium cursor-pointer"
                   onClick={() => router.push("/wallet")}
                 >
                   Manage
@@ -582,7 +582,7 @@ export default function HomePage() {
                 +14.5%
               </span>
             </div>
-            <ChartContainer config={{ orders: { label: "Orders", color: "#2563EB" } }} className="h-[180px] w-full aspect-auto">
+            <ChartContainer config={{ orders: { label: "Orders", color: "#1E40AF" } }} className="h-[180px] w-full aspect-auto">
               <LineChart data={ordersOver7Days}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
                 <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
@@ -591,9 +591,9 @@ export default function HomePage() {
                 <Line
                   type="monotone"
                   dataKey="orders"
-                  stroke="#2563EB"
+                  stroke="#1E40AF"
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: "#2563EB", strokeWidth: 0 }}
+                  dot={{ r: 3, fill: "#1E40AF", strokeWidth: 0 }}
                   activeDot={{ r: 5 }}
                 />
               </LineChart>
@@ -635,18 +635,18 @@ export default function HomePage() {
                 Prepaid vs COD
               </span>
               <div className="flex items-center gap-2 text-[10px] text-slate-500 font-medium">
-                <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-blue-600" />Prepaid</span>
-                <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-sky-400" />COD</span>
+                <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-blue-900" />Prepaid</span>
+                <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-slate-400" />COD</span>
               </div>
             </div>
-            <ChartContainer config={{ prepaid: { label: "Prepaid", color: "#2563EB" }, cod: { label: "COD", color: "#38BDF8" } }} className="h-[180px] w-full aspect-auto">
+            <ChartContainer config={{ prepaid: { label: "Prepaid", color: "#1E40AF" }, cod: { label: "COD", color: "#94A3B8" } }} className="h-[180px] w-full aspect-auto">
               <BarChart data={prepaidVsCod}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
                 <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
                 <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="prepaid" stackId="a" fill="#2563EB" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="cod" stackId="a" fill="#38BDF8" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="prepaid" stackId="a" fill="#1E40AF" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="cod" stackId="a" fill="#94A3B8" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ChartContainer>
           </Card>
@@ -659,13 +659,13 @@ export default function HomePage() {
               </span>
               <span className="text-xs text-slate-400">Volume</span>
             </div>
-            <ChartContainer config={{ orders: { label: "Orders", color: "#2563EB" } }} className="h-[180px] w-full aspect-auto">
+            <ChartContainer config={{ orders: { label: "Orders", color: "#1E40AF" } }} className="h-[180px] w-full aspect-auto">
               <BarChart data={topCities} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 10, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
                 <YAxis dataKey="city" type="category" tick={{ fontSize: 10, fill: "#64748B" }} width={65} axisLine={false} tickLine={false} />
                 <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="orders" fill="#2563EB" radius={[0, 6, 6, 0]} />
+                <Bar dataKey="orders" fill="#1E40AF" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ChartContainer>
           </Card>
@@ -690,7 +690,7 @@ export default function HomePage() {
                 className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/50 text-xs text-slate-700"
               >
                 <div className="flex items-center gap-2 truncate">
-                  <div className="size-1.5 rounded-full bg-blue-600 shrink-0" />
+                  <div className="size-1.5 rounded-full bg-slate-400 shrink-0" />
                   <span className="truncate font-medium">{event}</span>
                 </div>
                 <span className="text-[10px] text-slate-400 font-semibold shrink-0">

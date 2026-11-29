@@ -229,7 +229,7 @@ function OrdersPageContent() {
 
               <Button
                 size="sm"
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-xs gap-1.5"
+                className="h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-medium text-xs shadow-xs gap-1.5 cursor-pointer"
                 onClick={() => router.push("/orders/add")}
               >
                 <PlusIcon className="size-3.5" />
@@ -258,7 +258,7 @@ function OrdersPageContent() {
                     onClick={() => setActiveTab(tab)}
                     className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? "bg-blue-50 text-blue-700 shadow-2xs"
+                        ? "bg-slate-100 text-blue-900 shadow-2xs"
                         : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
                     }`}
                   >
@@ -266,7 +266,7 @@ function OrdersPageContent() {
                     <span
                       className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
                         isActive
-                          ? "bg-blue-200/60 text-blue-800"
+                          ? "bg-blue-900 text-white"
                           : "bg-slate-100 text-slate-500"
                       }`}
                     >
@@ -285,7 +285,7 @@ function OrdersPageContent() {
               <SearchIcon className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
               <Input
                 placeholder="Search by ID, name, phone, AWB..."
-                className="pl-9 h-10 rounded-xl bg-slate-50/70 border-slate-200/80 text-xs focus:bg-white focus:border-blue-500 shadow-2xs w-full"
+                className="pl-9 h-10 rounded-xl bg-slate-50/70 border-slate-200/80 text-xs focus:bg-white focus:border-slate-400 shadow-2xs w-full"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -318,14 +318,14 @@ function OrdersPageContent() {
                   render={
                     <Button
                       variant="outline"
-                      className={`h-10 rounded-xl border-slate-200/80 text-xs font-semibold gap-2 shadow-2xs ${
-                        hasActiveFilters ? "bg-blue-50 border-blue-300 text-blue-700" : "bg-white text-slate-700"
+                      className={`h-10 rounded-xl border-slate-200/80 text-xs font-semibold gap-2 shadow-2xs cursor-pointer ${
+                        hasActiveFilters ? "bg-slate-100 border-slate-300 text-slate-900" : "bg-white text-slate-700"
                       }`}
                     >
                       <SlidersHorizontalIcon className="size-3.5" />
                       Filter
                       {hasActiveFilters && (
-                        <span className="size-1.5 rounded-full bg-blue-600" />
+                        <span className="size-1.5 rounded-full bg-blue-900" />
                       )}
                     </Button>
                   }
@@ -337,7 +337,7 @@ function OrdersPageContent() {
                     </span>
                     <button
                       onClick={clearAllFilters}
-                      className="text-xs text-blue-600 font-semibold hover:underline"
+                      className="text-xs text-slate-700 hover:text-blue-900 font-semibold hover:underline cursor-pointer"
                     >
                       Reset all
                     </button>
@@ -406,7 +406,7 @@ function OrdersPageContent() {
 
                   <Button
                     size="sm"
-                    className="w-full h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs"
+                    className="w-full h-9 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-medium text-xs cursor-pointer"
                     onClick={() => setFiltersOpen(false)}
                   >
                     Apply Filters
@@ -418,21 +418,21 @@ function OrdersPageContent() {
 
           {/* Bulk Action Strip when checkboxes are selected */}
           {selectedRows.length > 0 && (
-            <div className="flex items-center justify-between gap-3 p-3.5 mx-5 my-3 rounded-xl border border-blue-200 bg-blue-50/70 text-xs animate-in fade-in">
-              <span className="font-bold text-blue-900">
+            <div className="flex items-center justify-between gap-3 p-3.5 mx-5 my-3 rounded-xl border border-slate-300 bg-slate-100 text-xs animate-in fade-in">
+              <span className="font-bold text-slate-900">
                 {selectedRows.length} {selectedRows.length === 1 ? "order" : "orders"} selected
               </span>
               <div className="flex items-center gap-2">
-                <Button size="sm" className="h-7 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs">
+                <Button size="sm" className="h-7 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-xs cursor-pointer">
                   Ship selected
                 </Button>
-                <Button size="sm" variant="outline" className="h-7 rounded-lg border-blue-200 bg-white text-xs">
+                <Button size="sm" variant="outline" className="h-7 rounded-lg border-slate-300 bg-white text-xs text-slate-700 hover:bg-slate-50 cursor-pointer">
                   Download labels
                 </Button>
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-7 rounded-lg text-slate-600 hover:text-slate-900 text-xs"
+                  className="h-7 rounded-lg text-slate-600 hover:text-slate-900 text-xs cursor-pointer"
                   onClick={() => setSelectedRows([])}
                 >
                   Deselect all
@@ -446,12 +446,12 @@ function OrdersPageContent() {
             {pagedOrders.map((order) => (
               <div
                 key={order.id}
-                className="p-4 hover:bg-slate-50/80 transition-colors cursor-pointer"
+                className="p-4 hover:bg-slate-50/80 transition-colors cursor-pointer group"
                 onClick={() => openDrawer(order)}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-bold text-sm text-blue-600">{order.id}</div>
+                    <div className="font-bold text-sm text-slate-900 group-hover:text-blue-900 transition-colors">{order.id}</div>
                     <div className="text-xs text-slate-400 mt-0.5">{order.createdAt}</div>
                   </div>
                   <StatusBadge status={order.status} />
@@ -466,7 +466,7 @@ function OrdersPageContent() {
                   {(order.status === "New" || order.status === "Ready to Ship") && (
                     <Button
                       size="sm"
-                      className="h-7 text-xs rounded-lg bg-blue-600 text-white"
+                      className="h-7 text-xs rounded-lg bg-blue-900 hover:bg-blue-950 text-white cursor-pointer"
                       onClick={() => openShipModal(order.id, order.amount, order.paymentMode)}
                     >
                       Ship Now
@@ -512,7 +512,7 @@ function OrdersPageContent() {
                     <TableRow
                       key={order.id}
                       className={`hover:bg-slate-50/80 transition-colors cursor-pointer group ${
-                        isSelected ? "bg-blue-50/40" : ""
+                        isSelected ? "bg-slate-100/70" : ""
                       }`}
                       onClick={() => openDrawer(order)}
                     >
@@ -526,7 +526,7 @@ function OrdersPageContent() {
                         />
                       </TableCell>
                       <TableCell className="py-3.5">
-                        <div className="font-bold text-xs text-blue-600 group-hover:underline">
+                        <div className="font-bold text-xs text-slate-900 group-hover:text-blue-900 group-hover:underline transition-colors">
                           {order.id}
                         </div>
                         <div className="text-[11px] text-slate-400 mt-0.5">{order.createdAt}</div>
@@ -563,7 +563,7 @@ function OrdersPageContent() {
                         {(order.status === "New" || order.status === "Ready to Ship") && (
                           <Button
                             size="sm"
-                            className="h-7 text-xs rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-2xs"
+                            className="h-7 text-xs rounded-lg bg-blue-900 hover:bg-blue-950 text-white font-medium shadow-2xs cursor-pointer"
                             onClick={() => openShipModal(order.id, order.amount, order.paymentMode)}
                           >
                             Ship Now
@@ -575,7 +575,7 @@ function OrdersPageContent() {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-7 text-xs rounded-lg border-slate-200 text-slate-700 hover:bg-slate-50"
+                            className="h-7 text-xs rounded-lg border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
                             onClick={() => router.push("/shipments")}
                           >
                             Track
@@ -585,7 +585,7 @@ function OrdersPageContent() {
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="h-7 text-xs text-blue-600 hover:text-blue-700 ml-1.5"
+                            className="h-7 text-xs text-slate-600 hover:text-blue-900 ml-1.5 cursor-pointer"
                             onClick={() => router.push("/shipments")}
                           >
                             AWB
@@ -602,7 +602,7 @@ function OrdersPageContent() {
                       <p className="text-xs text-slate-400 mt-1">Try clearing your filters or changing search keywords.</p>
                       <Button
                         variant="link"
-                        className="text-xs text-blue-600 mt-2"
+                        className="text-xs text-slate-700 hover:text-blue-900 mt-2 cursor-pointer"
                         onClick={clearAllFilters}
                       >
                         Reset all filters
@@ -722,14 +722,14 @@ function OrdersPageContent() {
               </div>
 
               {/* Payment & Amount */}
-              <div className="p-3 rounded-xl border border-blue-100 bg-blue-50/40 flex items-center justify-between">
+              <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between">
                 <div>
                   <span className="text-slate-500 text-[11px] block">Payment Summary</span>
                   <span className="font-bold text-slate-900 uppercase">{selectedOrder.paymentMode}</span>
                 </div>
                 <div className="text-right">
                   <span className="text-slate-500 text-[11px] block">Total Amount</span>
-                  <span className="text-base font-bold text-blue-700 tabular-nums">
+                  <span className="text-base font-bold text-slate-900 tabular-nums">
                     {formatCurrency(selectedOrder.amount)}
                   </span>
                 </div>
@@ -753,7 +753,7 @@ function OrdersPageContent() {
                 {(selectedOrder.status === "New" || selectedOrder.status === "Ready to Ship") && (
                   <Button
                     size="sm"
-                    className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs"
+                    className="rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-medium text-xs cursor-pointer"
                     onClick={() => {
                       setDrawerOpen(false)
                       openShipModal(selectedOrder.id, selectedOrder.amount, selectedOrder.paymentMode)

@@ -129,7 +129,7 @@ export default function CustomerDetailClient({ id }: { id: string }) {
               className="flex items-center justify-between p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors"
             >
               <div>
-                <div className="font-bold text-xs text-blue-600">{o.id}</div>
+                <div className="font-bold text-xs text-slate-900">{o.id}</div>
                 <div className="text-[11px] text-slate-400 mt-0.5">{o.createdAt} · {o.paymentMode.toUpperCase()}</div>
               </div>
               <div className="flex items-center gap-3">

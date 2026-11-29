@@ -70,7 +70,7 @@ export default function SettingsPage() {
               <CardTitle className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Saved Warehouse Locations
               </CardTitle>
-              <Button size="sm" className="h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs gap-1">
+              <Button size="sm" className="h-8 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs gap-1 cursor-pointer">
                 <PlusIcon className="size-3.5" /> Add Warehouse
               </Button>
             </div>
@@ -84,7 +84,7 @@ export default function SettingsPage() {
                     <div className="font-bold text-sm text-slate-900 flex items-center gap-2">
                       {wh.label}
                       {wh.isDefault && (
-                        <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold text-slate-800 bg-slate-200 px-2 py-0.5 rounded-full">
                           Default Pickup
                         </span>
                       )}
@@ -109,7 +109,7 @@ export default function SettingsPage() {
               <CardTitle className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Active Organization Members
               </CardTitle>
-              <Button size="sm" className="h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs gap-1">
+              <Button size="sm" className="h-8 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs gap-1 cursor-pointer">
                 <PlusIcon className="size-3.5" /> Invite Member
               </Button>
             </div>
@@ -205,7 +205,7 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <Label className="text-xs font-semibold text-slate-700">Primary Accent Colour</Label>
-                  <Input defaultValue="#2563EB" className="mt-1 h-10 rounded-xl text-xs font-mono" />
+                  <Input defaultValue="#1E40AF" className="mt-1 h-10 rounded-xl text-xs font-mono" />
                 </div>
               </div>
             </CardContent>

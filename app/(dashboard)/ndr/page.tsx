@@ -107,7 +107,7 @@ export default function NdrPage() {
                 <div key={c.id} className="p-4 space-y-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="font-bold text-sm text-blue-600">{c.orderId}</div>
+                      <div className="font-bold text-sm text-slate-900">{c.orderId}</div>
                       <div className="font-mono text-xs text-slate-400 mt-0.5">{c.awb}</div>
                     </div>
                     <StatusBadge status={c.status} />
@@ -178,7 +178,7 @@ export default function NdrPage() {
                 <TableBody className="divide-y divide-[#EAEFF5]">
                   {ndrCases.map((c) => (
                     <TableRow key={c.id} className="hover:bg-slate-50/80 transition-colors">
-                      <TableCell className="font-bold text-xs text-blue-600 px-5 py-3.5">
+                      <TableCell className="font-bold text-xs text-slate-900 hover:text-blue-900 transition-colors px-5 py-3.5">
                         {c.orderId}
                       </TableCell>
                       <TableCell className="font-mono text-xs text-slate-600 py-3.5">
@@ -270,7 +270,7 @@ export default function NdrPage() {
                 <TableBody className="divide-y divide-[#EAEFF5]">
                   {returnCases.map((c) => (
                     <TableRow key={c.id} className="hover:bg-slate-50/80 transition-colors">
-                      <TableCell className="font-bold text-xs text-blue-600 px-5 py-3.5">
+                      <TableCell className="font-bold text-xs text-slate-900 hover:text-blue-900 transition-colors px-5 py-3.5">
                         {c.orderId}
                       </TableCell>
                       <TableCell className="font-mono text-xs text-slate-600 py-3.5">
