@@ -81,8 +81,8 @@ export default function NdrPage() {
 
       <Tabs defaultValue="ndr" className="space-y-4">
         {/* Modern Segmented Tab Bar */}
-        <div className="flex items-center justify-between border-b border-[#EAEFF5] pb-3">
-          <TabsList className="bg-slate-100/80 p-1 rounded-xl h-10">
+        <div className="flex items-center justify-between border-b border-[#EAEFF5] pb-3 overflow-x-auto">
+          <TabsList className="bg-slate-100/80 p-1 rounded-xl h-10 min-w-max">
             <TabsTrigger
               value="ndr"
               className="rounded-lg text-xs font-semibold data-[state=active]:bg-white data-[state=active]:text-slate-900 data-[state=active]:shadow-2xs px-4"

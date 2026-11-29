@@ -188,12 +188,12 @@ export function KpiCard({
   return (
     <Card
       className={cn(
-        "p-4 sm:p-5 bg-white border border-[#EAEFF5] rounded-2xl shadow-[0_2px_10px_-3px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_20px_-6px_rgba(15,23,42,0.06)] hover:border-slate-300/80 transition-all duration-200 flex flex-col justify-between",
+        "p-4 sm:p-5 bg-white border border-[#EAEFF5] rounded-2xl shadow-[0_2px_10px_-3px_rgba(15,23,42,0.03)] hover:shadow-[0_8px_20px_-6px_rgba(15,23,42,0.06)] hover:border-slate-300/80 transition-all duration-200 flex flex-col justify-between h-full",
         className
       )}
     >
       {/* Top Row: Icon on left, Sparkline graph on right (matching reference layout) */}
-      <div className="flex items-center justify-between gap-2 min-h-10">
+      <div className="flex items-center justify-between gap-3 min-h-10 sm:min-h-[42px]">
         {icon && (
           <div
             className={cn(
@@ -207,14 +207,14 @@ export function KpiCard({
         )}
 
         {sparklineData && sparklineData.length >= 2 ? (
-          <div className="w-20 sm:w-24 h-7 sm:h-8 flex items-center justify-end shrink-0">
+          <div className="w-[104px] sm:w-32 h-9 sm:h-[42px] flex items-center justify-end shrink-0">
             <Sparkline
               data={sparklineData}
               color={sparklineColor}
             />
           </div>
         ) : (
-          <div className="h-7 sm:h-8" />
+          <div className="h-9 sm:h-[42px]" />
         )}
       </div>
 

@@ -34,14 +34,26 @@ export const api = {
   // Orders
   getOrders: () => Promise.resolve([...orders]),
   getOrder: (id: string) => Promise.resolve(orders.find(o => o.id === id) || null),
-  addOrder: (order: Omit<Order, "id" | "createdAt">) => {
+  addOrder: (order: Omit<Order, "id" | "createdAt"> & { id?: string; createdAt?: string }) => {
     const newOrder: Order = {
       ...order,
-      id: `RATI-${orderCounter++}`,
-      createdAt: "2026-10-22",
+      id: order.id || `RATI-${orderCounter++}`,
+      createdAt: order.createdAt || "2026-10-22",
     };
     orders = [newOrder, ...orders];
     return Promise.resolve(newOrder);
+  },
+  bulkAddOrders: (newOrders: Array<Omit<Order, "id" | "createdAt"> & { id?: string; createdAt?: string }>) => {
+    const created: Order[] = newOrders.map((o) => {
+      const orderId = o.id || `RATI-${orderCounter++}`;
+      return {
+        ...o,
+        id: orderId,
+        createdAt: o.createdAt || "2026-10-22",
+      };
+    });
+    orders = [...created, ...orders];
+    return Promise.resolve(created);
   },
   updateOrder: (id: string, updates: Partial<Order>) => {
     const idx = orders.findIndex(o => o.id === id);

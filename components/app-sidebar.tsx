@@ -128,7 +128,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const { balance } = useWallet()
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({})
-  const { isMobile, state } = useSidebar()
+  const { isMobile, state, setOpenMobile } = useSidebar()
+
+  const handleNavClick = () => {
+    if (isMobile) setOpenMobile(false)
+  }
 
   return (
     <Sidebar collapsible="icon" className="border-r border-[#EAEFF5] bg-white" {...props}>
@@ -136,6 +140,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="h-16 border-b border-[#EAEFF5] px-3.5 flex flex-col justify-center items-start group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:items-center">
         <Link
           href="/home"
+          onClick={handleNavClick}
           className="flex items-center gap-3 group w-full group-data-[collapsible=icon]:justify-center"
           title="Rati Logistics"
         >
@@ -191,6 +196,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                           {/* Left: Link with Icon & Label - navigates directly to Orders page */}
                           <Link
                             href={item.url}
+                            onClick={handleNavClick}
                             className="flex items-center gap-3 flex-1 min-w-0 py-0.5 group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
                             title={item.title}
                           >
@@ -254,6 +260,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                 <Link
                                   key={subItem.title}
                                   href={subItem.url}
+                                  onClick={handleNavClick}
                                   className={cn(
                                     "rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors block text-left",
                                     isSubActive
@@ -275,7 +282,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 return (
                   <SidebarMenuItem key={item.title} className="w-full flex justify-center">
                     <SidebarMenuButton
-                      render={<Link href={item.url} />}
+                      render={<Link href={item.url} onClick={handleNavClick} />}
                       tooltip={item.title}
                       isActive={pathname === item.url}
                       className={cn(
@@ -311,7 +318,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu className="group-data-[collapsible=icon]:items-center">
           <SidebarMenuItem className="flex justify-center">
             <SidebarMenuButton
-              render={<Link href="/wallet" />}
+              render={<Link href="/wallet" onClick={handleNavClick} />}
               tooltip={`Wallet: ₹${balance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`}
               className="flex w-full items-center gap-3 rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50 to-slate-100/60 p-2.5 transition-all hover:border-slate-300 hover:shadow-xs group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:justify-center"
             >

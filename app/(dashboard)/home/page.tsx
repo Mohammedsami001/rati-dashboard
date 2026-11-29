@@ -189,9 +189,9 @@ export default function HomePage() {
           <Skeleton className="h-9 w-64 rounded-xl" />
           <Skeleton className="h-9 w-32 rounded-xl" />
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-32 rounded-2xl" />
+            <Skeleton key={i} className="h-36 rounded-2xl" />
           ))}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4">
@@ -253,8 +253,8 @@ export default function HomePage() {
           }
         />
 
-        {/* 6 Modern KPI Cards with Sparklines */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        {/* 6 Modern KPI Cards in a balanced 3-column × 2-row layout on desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <KpiCard
             title="Orders today"
             value={ordersToday}

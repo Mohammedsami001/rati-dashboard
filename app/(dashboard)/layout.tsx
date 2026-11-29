@@ -30,15 +30,18 @@ import {
   HelpCircleIcon,
   LogOutIcon,
   SparklesIcon,
+  XIcon,
 } from "lucide-react"
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const [search, setSearch] = useState("")
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && search.trim()) {
       router.push(`/orders?search=${encodeURIComponent(search.trim())}`)
+      setMobileSearchOpen(false)
     }
   }
 
@@ -48,10 +51,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <AppSidebar />
         <SidebarInset className="bg-[#F4F6F9] min-h-screen flex flex-col min-w-0 overflow-x-hidden">
           {/* Minimal, modern top navigation matching reference */}
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#EAEFF5] bg-white/90 px-4 sm:px-6 backdrop-blur-md">
-            {/* Left section: Sidebar trigger & modern pill search */}
-            <div className="flex items-center gap-3 flex-1 max-w-xl">
-              <SidebarTrigger className="-ml-1 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg" />
+          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2.5 sm:gap-4 border-b border-[#EAEFF5] bg-white/90 px-3 sm:px-6 backdrop-blur-md">
+            {/* Left section: Accessible Sidebar trigger & search */}
+            <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-xl">
+              <SidebarTrigger
+                aria-label="Toggle navigation menu"
+                className="size-9 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center shrink-0 cursor-pointer"
+              />
               <div className="relative w-full max-w-md hidden sm:block">
                 <SearchIcon className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                 <Input
@@ -62,10 +68,21 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   onKeyDown={handleSearchKeyDown}
                 />
               </div>
+
+              {/* Mobile search trigger */}
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Open search"
+                className="sm:hidden size-9 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                onClick={() => setMobileSearchOpen((prev) => !prev)}
+              >
+                <SearchIcon className="size-4" />
+              </Button>
             </div>
 
             {/* Right section: Date pill chip, notification bell, user pill */}
-            <div className="flex items-center gap-2.5 sm:gap-3.5">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               {/* Date chip */}
               <div className="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-200/80 bg-slate-50/60 text-xs font-medium text-slate-600 shadow-2xs">
                 <CalendarIcon className="size-3.5 text-slate-500" />
@@ -76,7 +93,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-9 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                className="size-9 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
                 onClick={() => router.push("/settings")}
               >
                 <MessageSquareIcon className="size-4" />
@@ -86,7 +103,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Button
                 variant="ghost"
                 size="icon"
-                className="relative size-9 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                className="relative size-9 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
                 onClick={() => router.push("/ndr")}
               >
                 <BellIcon className="size-4" />
@@ -136,8 +153,41 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </header>
 
+          {/* Mobile search expanded bar */}
+          {mobileSearchOpen && (
+            <div className="sm:hidden px-3.5 py-2.5 bg-white border-b border-[#EAEFF5] flex items-center gap-2 animate-in slide-in-from-top-2 duration-150">
+              <div className="relative flex-1">
+                <SearchIcon className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                <Input
+                  autoFocus
+                  placeholder="Search orders, AWB, customers..."
+                  className="w-full pl-9 pr-8 h-9 rounded-xl bg-slate-50 border-slate-200 text-xs"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                />
+                {search && (
+                  <button
+                    onClick={() => setSearch("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  >
+                    <XIcon className="size-3.5" />
+                  </button>
+                )}
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-9 px-2 text-xs text-slate-500"
+                onClick={() => setMobileSearchOpen(false)}
+              >
+                Cancel
+              </Button>
+            </div>
+          )}
+
           {/* Main content body */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <main className="flex-1 p-3 sm:p-6 lg:p-8 overflow-x-hidden">
             <div className="mx-auto max-w-[1536px]">
               {children}
             </div>

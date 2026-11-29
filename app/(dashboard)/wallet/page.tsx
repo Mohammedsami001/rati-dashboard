@@ -181,7 +181,7 @@ export default function WalletPage() {
 
       {/* Recharge Modal Dialog */}
       <Dialog open={rechargeOpen} onOpenChange={setRechargeOpen}>
-        <DialogContent className="max-w-md rounded-2xl p-6">
+        <DialogContent className="w-[95vw] sm:max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold text-slate-900">Recharge Wallet</DialogTitle>
             <DialogDescription className="text-xs text-slate-500">

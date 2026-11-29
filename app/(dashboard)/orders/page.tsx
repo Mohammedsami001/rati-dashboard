@@ -33,8 +33,11 @@ import {
   PackageIcon,
   CalendarIcon,
   XIcon,
+  UploadCloudIcon,
 } from "lucide-react"
+import { toast } from "sonner"
 import { ShipNowDialog } from "@/components/ship-now-dialog"
+import { ImportOrdersDialog } from "@/components/import-orders-dialog"
 import { StatusBadge } from "@/components/ui/status-badge"
 import { PageHeader } from "@/components/ui/page-header"
 
@@ -78,6 +81,7 @@ function OrdersPageContent() {
   const [selectedRows, setSelectedRows] = useState<string[]>([])
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [shipDialogOpen, setShipDialogOpen] = useState(false)
+  const [importDialogOpen, setImportDialogOpen] = useState(false)
   const [shipOrderId, setShipOrderId] = useState("")
   const [shipOrderAmount, setShipOrderAmount] = useState(0)
   const [shipPaymentMode, setShipPaymentMode] = useState<"prepaid" | "cod">("prepaid")
@@ -208,11 +212,11 @@ function OrdersPageContent() {
             </span>
           }
           actions={
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
-                className="h-9 rounded-xl border-[#EAEFF5] bg-white text-slate-700 hover:bg-slate-50 text-xs font-medium shadow-2xs gap-1.5"
+                className="h-9 rounded-xl border-[#EAEFF5] bg-white text-slate-700 hover:bg-slate-50 text-xs font-medium shadow-2xs gap-1.5 cursor-pointer"
                 onClick={() => {
                   const csv = pagedOrders.map(o => `${o.id},${o.customer.name},${o.amount},${o.status}`).join("\n")
                   const blob = new Blob([csv], { type: "text/csv" })
@@ -225,6 +229,16 @@ function OrdersPageContent() {
               >
                 <DownloadIcon className="size-3.5" />
                 Export List
+              </Button>
+
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 rounded-xl border-[#EAEFF5] bg-white text-slate-700 hover:bg-slate-50 text-xs font-medium shadow-2xs gap-1.5 cursor-pointer"
+                onClick={() => setImportDialogOpen(true)}
+              >
+                <UploadCloudIcon className="size-3.5 text-blue-900" />
+                Import Orders
               </Button>
 
               <Button
@@ -654,7 +668,7 @@ function OrdersPageContent() {
 
       {/* Slide-Over Order Detail Drawer */}
       <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <DialogContent className="max-w-lg rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[95vw] sm:max-w-lg rounded-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
           <DialogHeader className="pb-3 border-b border-slate-100">
             <div className="flex items-center justify-between">
               <div>
@@ -790,6 +804,17 @@ function OrdersPageContent() {
         paymentMode={shipPaymentMode}
         onSuccess={() => {
           api.getOrders().then(setOrders)
+        }}
+      />
+
+      {/* Bulk Excel Order Import Dialog */}
+      <ImportOrdersDialog
+        open={importDialogOpen}
+        onOpenChange={setImportDialogOpen}
+        existingOrders={orders}
+        onSuccess={() => {
+          api.getOrders().then(setOrders)
+          toast.success("Orders imported successfully!")
         }}
       />
     </>

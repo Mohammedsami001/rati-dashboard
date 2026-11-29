@@ -185,36 +185,38 @@ export default function AnalyticsPage() {
             Courier Partner SLA Performance
           </CardTitle>
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-slate-50/60 border-b border-[#EAEFF5]">
-              <TableHead className="text-xs font-semibold text-slate-500 h-10 px-5">Courier Service</TableHead>
-              <TableHead className="text-xs font-semibold text-slate-500 h-10">Delivery Success Rate</TableHead>
-              <TableHead className="text-xs font-semibold text-slate-500 h-10">Avg Transit Time</TableHead>
-              <TableHead className="text-xs font-semibold text-slate-500 h-10 text-right pr-5">SLA Adherence</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody className="divide-y divide-[#EAEFF5]">
-            {courierPerformance.map((c) => (
-              <TableRow key={c.name} className="hover:bg-slate-50/80 transition-colors">
-                <TableCell className="font-semibold text-xs text-slate-900 px-5 py-3.5">
-                  {c.name}
-                </TableCell>
-                <TableCell className="text-xs font-bold text-emerald-700 py-3.5">
-                  {c.successRate}%
-                </TableCell>
-                <TableCell className="text-xs text-slate-600 font-medium py-3.5">
-                  {c.avgDays} days
-                </TableCell>
-                <TableCell className="text-right py-3.5 pr-5">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                    <ShieldCheckIcon className="size-3" /> 99.2% on time
-                  </span>
-                </TableCell>
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-slate-50/60 border-b border-[#EAEFF5]">
+                <TableHead className="text-xs font-semibold text-slate-500 h-10 px-5">Courier Service</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10">Delivery Success Rate</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10">Avg Transit Time</TableHead>
+                <TableHead className="text-xs font-semibold text-slate-500 h-10 text-right pr-5">SLA Adherence</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody className="divide-y divide-[#EAEFF5]">
+              {courierPerformance.map((c) => (
+                <TableRow key={c.name} className="hover:bg-slate-50/80 transition-colors">
+                  <TableCell className="font-semibold text-xs text-slate-900 px-5 py-3.5">
+                    {c.name}
+                  </TableCell>
+                  <TableCell className="text-xs font-bold text-emerald-700 py-3.5">
+                    {c.successRate}%
+                  </TableCell>
+                  <TableCell className="text-xs text-slate-600 font-medium py-3.5">
+                    {c.avgDays} days
+                  </TableCell>
+                  <TableCell className="text-right py-3.5 pr-5">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                      <ShieldCheckIcon className="size-3" /> 99.2% on time
+                    </span>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </Card>
     </div>
   )

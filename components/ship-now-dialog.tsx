@@ -94,7 +94,7 @@ export function ShipNowDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-2xl rounded-2xl p-6">
+      <DialogContent className="w-[95vw] sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-4 sm:p-6">
         <DialogHeader className="pb-3 border-b border-slate-100">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-bold text-slate-900">
